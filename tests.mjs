@@ -1,0 +1,73 @@
+import {Script} from 'node:vm'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync} from 'node:fs'
+import {resolve,dirname} from 'node:path'
+import {sites} from './catalog.mjs'
+
+test('30 negocios diferentes y un comercio digital',()=>{
+  assert.equal(new Set(sites.map(s=>s.slug)).size,30)
+  assert.equal(new Set(sites.map(s=>s.type)).size,30)
+  assert.equal(sites.filter(s=>s.category==='Digital').length,1)
+  const home=readFileSync('dist/index.html','utf8')
+  for(const s of sites){
+    assert(home.includes('href="'+s.slug+'/"'))
+    assert(existsSync('pages/'+s.slug+'.mjs'))
+  }
+})
+for(const folder of ['',...sites.map(s=>s.slug)]) {
+  test('Enlaces y recursos de /'+folder,()=>{
+    const file=resolve('dist',folder,'index.html')
+    const html=readFileSync(file,'utf8')
+    for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      if(url.startsWith('mailto:')||url==='#')continue
+      if(url.startsWith('#'))assert(html.includes('id="'+url.slice(1)+'"'),url)
+      else assert(existsSync(resolve(dirname(file),url,url.endsWith('/')?'index.html':'')),url)
+    }
+  })
+}
+
+test('Cada negocio genera una estructura propia y un script válido',()=>{
+  const layouts=new Set()
+  for(const {slug} of sites){
+    const html=readFileSync('dist/'+slug+'/index.html','utf8')
+    const main=html.match(/<main>([\s\S]*?)<\/main>/)[1]
+    layouts.add([...main.matchAll(/<([a-z0-9]+)/g)].map(m=>m[1]).join('/'))
+    assert.equal((main.match(/<h1>/g)||[]).length,1,slug)
+    assert(!main.includes('Descargar resumen'))
+    const js=html.match(/<script>([\s\S]*?)<\/script>/)[1]
+    new Script(js,{filename:slug})
+  }
+  assert.equal(layouts.size,30)
+})
+test('Capítulos, accesos internos y controles de cada negocio',()=>{
+  for(const {slug} of sites){
+    const html=readFileSync('dist/'+slug+'/index.html','utf8')
+    assert(!/Todo listo|Guardar copia|class="ticket"|class="chapter checklist"/.test(html),slug)
+    assert(html.includes('href="../"'),slug)
+    const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
+    assert.equal(new Set(ids).size,ids.length,slug)
+    for(const [,target] of html.matchAll(/(?:aria-controls|data-target)="([^"]+)"/g))assert(ids.includes(target),slug+' / '+target)
+    for(const [,settings] of html.matchAll(/data-load='([^']+)'/g)){
+      for(const field of Object.keys(JSON.parse(settings)))assert(ids.includes(field),slug+' / '+field)
+    }
+    for(const [,script] of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g))new Script(script,{filename:slug})
+  }
+})
+
+test('Los cierres y los títulos de sección distinguen a cada negocio',async()=>{
+ const endings=new Set(),headings=new Map()
+ for(const {slug} of sites){
+  const {end}=await import('./chapters/'+slug+'.mjs')
+  assert(end.includes('href="../"'),slug)
+  endings.add(end.replace(/>[^<]+</g,'><'))
+  const main=readFileSync('dist/'+slug+'/index.html','utf8').split('<main>')[1].split('</main>')[0]
+  for(const [,title] of main.matchAll(/<h2[^>]*>(.+?)<\/h2>/g)){
+   const text=title.replace(/<[^>]+>/g,' ').trim()
+   if(!text)continue
+   assert(!headings.has(text),slug+' / '+headings.get(text)+' / '+text)
+   headings.set(text,slug)
+  }
+ }
+ assert.equal(endings.size,sites.length)
+})

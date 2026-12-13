@@ -1,0 +1,17 @@
+export const before="<img class=\"wide\""
+export const middle=`<div id="transmision" class="chapter"><h2>Un giro de pedal</h2><p>Prueba distintas relaciones de transmisión. El desarrollo indica los metros que avanza la bici por cada vuelta completa de las bielas.</p><div class="chain"><i>42</i>⟷<i>21</i></div><div class="row"><label>Plato <input type="number" min="28" max="54" value="42"></label><label>Piñón <input type="number" min="11" max="46" value="21"></label><label>Rueda (mm) <input type="number" min="1500" max="2500" value="2100"></label></div><output></output></div>`
+export const end=`<div class="chapter" id="repair"><h2>¿Qué bici traes?</h2><label><input type="radio" name="rider" checked> <b>Ciudad</b><span>Cuéntanos dónde guardas la bici y con qué frecuencia la usas. Revisamos también portabultos, luces y guardabarros.</span></label><label><input type="radio" name="rider" > <b>Carretera</b><span>Trae las ruedas que utilizas a diario. Podemos anotar los desarrollos actuales y las condiciones en las que notas el salto.</span></label><label><input type="radio" name="rider" > <b>Viaje</b><span>Ven con las bolsas que piensas usar. Así comprobamos el espacio que queda entre las alforjas, el talón y la rueda.</span></label><div id="tag" hidden><code>RESGUARDO DE TALLER · DEMO</code><output></output><p>Trae la llave de los cierres especiales y retira tus objetos personales.</p></div></div>
+<div class="chapter" id="workshop"><p><b>¿Cuándo podré recogerla?</b> Al recibirla indicamos una fecha según las piezas disponibles y los turnos del banco de trabajo.</p><p><b>¿Se cobran los componentes aparte?</b> Las tarifas del dibujo corresponden a mano de obra. Te consultamos el coste de las piezas antes de pedirlas.</p><p><b>¿Trabajáis con bicis eléctricas?</b> Revisamos la parte mecánica. Para batería, motor y electrónica te derivamos al servicio de la marca.</p><h3>◎ GIRONA / Lun a sáb · 09–18 h</h3><a href="mailto:hola@pinon.example">hola@pinon.example</a>　<a href="../" aria-label="Volver al portfolio">↖ Portfolio</a></div>`
+export const css=`#transmision{padding:7%;background:#c7ff19;color:#161714}.chain{display:flex;align-items:center;gap:4%;font:48px monospace;margin:32px 0}.chain i{display:grid;place-items:center;aspect-ratio:1;border:8px dashed;border-radius:50%;width:30%;font:700 clamp(20px,4vw,60px) monospace}#transmision output{display:block;font:800 7vw 'Barlow Condensed';margin-top:24px}#repair,#workshop{padding:6%}#repair label{border-block-start:1px solid;padding-block:20px}#repair b{font:800 28px 'Barlow Condensed'}#repair span{display:none;margin:18px 0;font-size:18px}#repair label:has(:checked) span{display:block}#tag{background:white;color:black;padding:24px;border-left:20px dotted #222}#tag output{display:block;font:20px monospace;margin-block:20px}#workshop{background:#121313}`
+export function enhance(){
+const gears=els('#transmision input')
+el('#transmision').oninput=()=>{
+ if(!gears.every(x=>x.value&&x.validity.valid)){el('#transmision output').value='Revisa las medidas';return}
+ const [a,b,c]=gears.map(x=>+x.value)
+ els('.chain i').forEach((el,i)=>{el.textContent=gears[i].value;el.style.width=(gears[i].value*.64+6)+'%'})
+ el('#transmision output').value=(a*c/b/1000).toFixed(2)+' m / vuelta'
+}
+el('#transmision').oninput()
+finish=(_,t)=>{el('#tag output').value=t;reveal(el('#tag'))}
+el('#repair').onchange=()=>el('#tag code').textContent=el('#repair input:checked+b').textContent+' · DEMO'
+}
