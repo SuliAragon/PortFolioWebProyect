@@ -2,7 +2,7 @@ import './build.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname,resolve,sep} from 'node:path'
-const mime={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'}
+const mime={'.webp':'image/webp','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'}
 const port=Number(process.env.PORT||4321)
 createServer(async(req,res)=>{
   try{

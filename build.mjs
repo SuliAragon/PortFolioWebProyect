@@ -17,6 +17,7 @@ writeFileSync('dist/index.html', head('Jesús Aragón — Portfolio web')+`<body
 <dialog><button aria-label="Cerrar">×</button><h2>Jesús Aragón</h2><p>Soy desarrollador de aplicaciones. En este portfolio exploro cómo cambia una web según el negocio, desde la carta de una pizzería hasta el calculador de una carpintería.</p><p>Son 30 proyectos de demostración hechos con HTML, CSS y JavaScript.</p><a href="${email}">j.aragonmonzon@gmail.com ↗</a></dialog>
 <script src="index.js"></script></body></html>`)
 for(const s of sites){
+ if(s.static) continue // public/ ya contiene la web completa
  const {default:page}=await import(`./pages/${s.slug}.mjs`)
  const {before,middle,end,css,enhance}=await import(`./chapters/${s.slug}.mjs`)
  const start=page.html.indexOf(before)

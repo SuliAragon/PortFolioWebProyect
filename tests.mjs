@@ -1,10 +1,18 @@
 import {Script} from 'node:vm'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync,existsSync} from 'node:fs'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
 import {sites} from './catalog.mjs'
 
+const generated=sites.filter(s=>!s.static)
+test('MUSA conserva sus archivos originales y su script es válido',()=>{
+ const source='public/musa/', target='dist/musa/'
+ const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>resolve(f.parentPath,f.name).slice(resolve(dir).length+1)).sort()
+ assert.deepEqual(files(target),files(source))
+ for(const file of files(source))assert(readFileSync(source+file).equals(readFileSync(target+file)),file)
+ new Script(readFileSync(target+'app.js','utf8'))
+})
 test('30 negocios diferentes y un comercio digital',()=>{
   assert.equal(new Set(sites.map(s=>s.slug)).size,30)
   assert.equal(new Set(sites.map(s=>s.type)).size,30)
@@ -12,7 +20,7 @@ test('30 negocios diferentes y un comercio digital',()=>{
   const home=readFileSync('dist/index.html','utf8')
   for(const s of sites){
     assert(home.includes('href="'+s.slug+'/"'))
-    assert(existsSync('pages/'+s.slug+'.mjs'))
+    assert(existsSync(s.static?'public/'+s.slug+'/index.html':'pages/'+s.slug+'.mjs'))
   }
 })
 for(const folder of ['',...sites.map(s=>s.slug)]) {
@@ -20,7 +28,7 @@ for(const folder of ['',...sites.map(s=>s.slug)]) {
     const file=resolve('dist',folder,'index.html')
     const html=readFileSync(file,'utf8')
     for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-      if(url.startsWith('mailto:')||url==='#')continue
+      if(/^(mailto:|tel:|https?:)/.test(url)||url==='#')continue
       if(url.startsWith('#'))assert(html.includes('id="'+url.slice(1)+'"'),url)
       else assert(existsSync(resolve(dirname(file),url,url.endsWith('/')?'index.html':'')),url)
     }
@@ -29,7 +37,7 @@ for(const folder of ['',...sites.map(s=>s.slug)]) {
 
 test('Cada negocio genera una estructura propia y un script válido',()=>{
   const layouts=new Set()
-  for(const {slug} of sites){
+  for(const {slug} of generated){
     const html=readFileSync('dist/'+slug+'/index.html','utf8')
     const main=html.match(/<main>([\s\S]*?)<\/main>/)[1]
     layouts.add([...main.matchAll(/<([a-z0-9]+)/g)].map(m=>m[1]).join('/'))
@@ -38,10 +46,10 @@ test('Cada negocio genera una estructura propia y un script válido',()=>{
     const js=html.match(/<script>([\s\S]*?)<\/script>/)[1]
     new Script(js,{filename:slug})
   }
-  assert.equal(layouts.size,30)
+  assert.equal(layouts.size,generated.length)
 })
 test('Capítulos, accesos internos y controles de cada negocio',()=>{
-  for(const {slug} of sites){
+  for(const {slug} of generated){
     const html=readFileSync('dist/'+slug+'/index.html','utf8')
     assert(!/Todo listo|Guardar copia|class="ticket"|class="chapter checklist"/.test(html),slug)
     assert(html.includes('href="../"'),slug)
@@ -57,7 +65,7 @@ test('Capítulos, accesos internos y controles de cada negocio',()=>{
 
 test('Los cierres y los títulos de sección distinguen a cada negocio',async()=>{
  const endings=new Set(),headings=new Map()
- for(const {slug} of sites){
+ for(const {slug} of generated){
   const {end}=await import('./chapters/'+slug+'.mjs')
   assert(end.includes('href="../"'),slug)
   endings.add(end.replace(/>[^<]+</g,'><'))
@@ -69,5 +77,5 @@ test('Los cierres y los títulos de sección distinguen a cada negocio',async()=
    headings.set(text,slug)
   }
  }
- assert.equal(endings.size,sites.length)
+ assert.equal(endings.size,generated.length)
 })

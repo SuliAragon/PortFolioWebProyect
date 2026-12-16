@@ -1,7 +1,7 @@
 // Datos del índice y colores base. El contenido de cada negocio vive en pages/.
 export const sites = [
   {"slug":"apex","name":"Ápex","type":"Taller mecánico","category":"Oficios","colors":["111213","ffffff","ff5019"],"city":"Madrid","hours":"Lun a vie · 08–19 h"},
-  {"slug":"musa","name":"Musa","type":"Moda femenina","category":"Tiendas","colors":["f6e5e9","32151e","941633"],"city":"Barcelona","hours":"Lun a sáb · 10–20 h"},
+  {"slug":"musa","static":true,"name":"MUSA","type":"Moda femenina","category":"Tiendas","colors":["f6e5e9","32151e","941633"],"city":"Barcelona","hours":"Lun a sáb · 10–20 h"},
   {"slug":"trigal","name":"Trigal","type":"Panadería artesana","category":"Gastronomía","colors":["fff1ce","602508","b44215"],"city":"León","hours":"Mar a dom · 07–15 h"},
   {"slug":"forma","name":"Forma","type":"Carpintería","category":"Oficios","colors":["363e29","f5eedc","e3b880"],"city":"Vitoria","hours":"Lun a vie · 09–18 h"},
   {"slug":"pixelwave","name":"Pixelwave","type":"Recursos digitales","category":"Digital","colors":["3331ed","ffffff","d7ff55"],"city":"Online","hours":"Acceso 24 h"},
