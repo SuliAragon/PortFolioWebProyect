@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crecer Lab — Crecer se puede ver.</title>
+  <meta name="description" content="Crecer Lab es un mapa vivo para tu crecimiento: hábitos, emociones y propósito conectados en una sola vista. Empieza pequeño. Crece con intención.">
+  <meta name="theme-color" content="#E9E6DE">
+  <meta property="og:title" content="Crecer Lab — Crecer se puede ver.">
+  <meta property="og:description" content="Un mapa vivo de tus hábitos, tus emociones y tu propósito. Cada pequeño paso, conectado con quien quieres llegar a ser.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/map-method.css">
+  <link rel="stylesheet" href="css/system.css">
+  <link rel="stylesheet" href="css/science.css">
+</head>
+<body class="is-loading">
+
+  <a class="skip-link" href="#mapa">Saltar al contenido</a>
+
+  <!-- ══════════════ PRELOADER ══════════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__panel preloader__panel--l"></div>
+    <div class="preloader__panel preloader__panel--r"></div>
+    <div class="preloader__core">
+      <div class="preloader__brand">CRECER <i>|</i> LAB</div>
+      <div class="preloader__track"><span class="preloader__line"></span></div>
+      <div class="preloader__dot"></div>
+      <div class="preloader__count"><span id="preCount">00</span><i>%</i></div>
+      <div class="preloader__caption">Cultivando tu próximo capítulo</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#inicio" class="nav__logo" aria-label="Crecer Lab, volver al inicio">Crecer <i>|</i> Lab</a>
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a href="#mapa" class="nav__link">El mapa</a>
+        <a href="#metodo" class="nav__link">Método</a>
+        <a href="#sistema" class="nav__link">Sistema</a>
+        <a href="#ciencia" class="nav__link">Ciencia</a>
+        <a href="#historias" class="nav__link">Historias</a>
+      </nav>
+      <div class="nav__right">
+        <a href="#empieza" class="nav__cta magnetic"><span>Empieza hoy</span><i>→</i></a>
+        <button class="nav__burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__progress"><i id="navProgress"></i></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Menú móvil">
+      <a href="#mapa"><i>01</i> El mapa</a>
+      <a href="#metodo"><i>02</i> Método</a>
+      <a href="#sistema"><i>03</i> Sistema</a>
+      <a href="#ciencia"><i>04</i> Ciencia</a>
+      <a href="#historias"><i>05</i> Historias</a>
+      <a href="#preguntas"><i>06</i> Preguntas</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="#empieza" class="mobile-menu__cta">Empieza hoy <i>→</i></a>
+      <span>hola@crecerlab.com</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="inicio" data-nav="light">
+      <div class="hero__canvas-wrap" id="heroCanvasWrap" aria-hidden="true">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero__fallback" id="heroFallback">
+          <div class="hero__fallback-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="hero__fallback-orbit"></span>
+          <span class="hero__fallback-orbit hero__fallback-orbit--2"></span>
+        </div>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <h1 class="hero__title" aria-label="Crecer se puede ver.">
+          <span class="hero__line hero__line--1"><span>Crecer</span></span>
+          <span class="hero__line hero__line--2"><span>se puede</span></span>
+          <span class="hero__line hero__line--3"><span>ver<i class="hero__dot">.</i></span></span>
+        </h1>
+
+        <div class="hero__lead">
+          <i class="hero__lead-bar"></i>
+          <p>
+            <span>Un mapa vivo de tus hábitos,</span>
+            <span>tus emociones y tu propósito.</span>
+            <span>Cada pequeño paso, conectado</span>
+            <span>con quien quieres llegar a ser.</span>
+          </p>
+        </div>
+
+        <div class="hero__meta hero__meta--in"><i></i> IN / rituales, foco, descanso</div>
+        <div class="hero__meta hero__meta--out"><i></i> OUT / una versión más tuya</div>
+
+        <a class="hero__badge" href="#manifiesto" aria-label="Desliza para empezar el viaje">
+          <svg viewBox="0 0 136 136" aria-hidden="true">
+            <defs><path id="badgeCircle" d="M68,68 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+            <text><textPath href="#badgeCircle" startOffset="0">EMPIEZA HOY · CRECE A TU RITMO · </textPath></text>
+          </svg>
+          <span class="hero__badge-core"><i>↓</i></span>
+        </a>
+
+        <div class="hero__hint"><span>El mapa de tu vida</span><i></i><span>Capítulo 01</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ MANIFESTO ══════════════ -->
+    <section class="manifesto" id="manifiesto" data-nav="light">
+      <div class="manifesto__pin">
+        <div class="wrap">
+          <div class="manifesto__top">
+            <span class="eyebrow"><i>(01)</i> Manifiesto</span>
+            <span class="eyebrow eyebrow--muted">Tu vida no es un proyecto que arreglar</span>
+          </div>
+          <p class="manifesto__text" id="manifestoText">No te falta fuerza de voluntad. Te falta un <em class="acc">sistema</em> que convierta la intención en <em class="serif">ritual</em>, el ritual en <em class="serif">identidad</em> y la identidad en una vida que reconoces como tuya.</p>
+          <div class="manifesto__foot">
+            <span class="manifesto__hint" id="manifestoHint"><i></i> Sigue bajando — cada palabra llega a su tiempo</span>
+            <span class="manifesto__sig" id="manifestoSig">Es un jardín que cuidar.</span>
+          </div>
+          <div class="manifesto__thread" aria-hidden="true"><i class="manifesto__thread-line" id="manifestoLine"></i><span class="manifesto__thread-dot" id="manifestoDot"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ MAPA / DIMENSIONES ══════════════ -->
+    <section class="map" id="mapa" data-nav="light">
+      <div class="wrap">
+        <div class="map__head">
+          <div class="map__head-l">
+            <span class="eyebrow" data-reveal><i>(02)</i> Tu mapa</span>
+            <h2 class="h2" data-reveal style="--d:1">Tu vida <em class="serif">no va</em><br>por partes.</h2>
+          </div>
+          <div class="map__head-r">
+            <i class="vbar" data-reveal></i>
+            <p class="lead" data-reveal style="--d:2">Ocho dimensiones que se afectan entre sí. Cuando una se mueve, todas lo notan. <strong>Elige un nodo</strong> y descubre qué necesita hoy.</p>
+          </div>
+        </div>
+
+        <div class="map__body">
+          <div class="map__visual" data-reveal>
+            <div class="map__caption map__caption--tl"><i></i> MAPA VIVO · SEMANA 12</div>
+            <div class="map__caption map__caption--br">Toca un nodo para explorar</div>
+            <div class="map__wheel" id="mapWheel">
+              <div class="map__rings" aria-hidden="true">
+                <span class="map__ring map__ring--1"></span>
+                <span class="map__ring map__ring--2"></span>
+                <span class="map__ring map__ring--3"></span>
+                <span class="map__ring-dash"></span>
+                <svg viewBox="0 0 640 640" class="map__svg">
+                  <g id="mapSpokes"></g>
+                  <polygon id="mapRadar" points=""></polygon>
+                  <g id="mapRadarDots"></g>
+                </svg>
+              </div>
+              <div class="map__center" aria-hidden="true">
+                <span class="map__center-label" id="mapCenterLabel">Propósito</span>
+                <span class="map__center-score"><b id="mapCenterScore">8,4</b><i>/10</i></span>
+                <span class="map__center-sub">esta semana</span>
+              </div>
+              <div class="map__nodes" id="mapNodes" role="tablist" aria-label="Dimensiones de tu vida"></div>
+            </div>
+          </div>
+
+          <aside class="map__panel" id="mapPanel" aria-live="polite" data-reveal style="--d:2">
+            <div class="map__panel-top">
+              <span class="eyebrow"><i id="dimIndex">05</i> / 08 — <span id="dimKicker">Dirección</span></span>
+              <div class="map__pager">
+                <button type="button" id="dimPrev" aria-label="Dimensión anterior">←</button>
+                <button type="button" id="dimNext" aria-label="Siguiente dimensión">→</button>
+              </div>
+            </div>
+            <div class="map__panel-body" id="dimBody">
+              <div class="map__panel-head">
+                <h3 id="dimName">Propósito</h3>
+                <span class="map__score-chip"><b id="dimScore">8,4</b><i>/10</i></span>
+              </div>
+              <p class="map__desc" id="dimDesc">Sabes hacia dónde mirar incluso cuando el camino no está del todo claro. Tu brújula funciona; solo necesita menos ruido y más citas contigo.</p>
+              <div class="map__block">
+                <span class="map__block-label">Tu siguiente micro-paso</span>
+                <p class="map__step"><i>+</i><span id="dimStep">Escribe una frase: «Esta semana merece la pena si…». Déjala donde la veas cada mañana.</span></p>
+              </div>
+              <div class="map__signal">
+                <span class="map__block-label">Señal de la semana</span>
+                <div class="map__signal-row">
+                  <span id="dimSignal">4 de 7 mañanas con intención</span>
+                  <span class="map__trend" id="dimTrend"><i>↗</i> +0,6</span>
+                </div>
+              </div>
+            </div>
+            <div class="map__panel-foot">
+              <span>Equilibrio general <b>7,5</b></span>
+              <span class="map__dots" id="mapDotsNav" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ MÉTODO (dark, scroll-driven) ══════════════ -->
+    <section class="method" id="metodo" data-nav="dark">
+      <div class="method__pin">
+        <div class="method__bg" aria-hidden="true">
+          <span class="method__halo"></span>
+          <span class="method__grid"></span>
+        </div>
+        <div class="wrap method__wrap">
+          <div class="method__head">
+            <div>
+              <span class="eyebrow eyebrow--dark"><i>(03)</i> El método</span>
+              <h2 class="method__title">Así se <em class="serif">crece.</em></h2>
+            </div>
+            <p class="method__intro">No es una línea recta. Es un ciclo de cuatro movimientos que se repite, se afina y te devuelve cada vez un poco más lejos.</p>
+          </div>
+
+          <div class="method__body">
+            <div class="method__phases" id="methodPhases">
+              <article class="phase is-active" data-phase="0">
+                <span class="phase__num">01 <i>/ 04</i></span>
+                <h3>Espejo</h3>
+                <p>Mira tus datos sin juicio. Energía, foco, ánimo y tiempo: tu punto de partida real, no el que creías que debías ser.</p>
+                <div class="phase__meta">
+                  <span>Movimiento</span><b>Observar</b>
+                  <span>Duración</span><b>7 días</b>
+                </div>
+              </article>
+              <article class="phase" data-phase="1">
+                <span class="phase__num">02 <i>/ 04</i></span>
+                <h3>Brújula</h3>
+                <p>Convierte deseos difusos en tres intenciones concretas. Una dirección clara vale más que diez propósitos imposibles.</p>
+                <div class="phase__meta">
+                  <span>Movimiento</span><b>Elegir</b>
+                  <span>Duración</span><b>Una tarde</b>
+                </div>
+              </article>
+              <article class="phase" data-phase="2">
+                <span class="phase__num">03 <i>/ 04</i></span>
+                <h3>Ritual</h3>
+                <p>Hazlo tan pequeño que no puedas fallar. Un gesto de dos minutos, anclado a algo que ya haces, repetido sin drama.</p>
+                <div class="phase__meta">
+                  <span>Movimiento</span><b>Diseñar</b>
+                  <span>Duración</span><b>20 minutos</b>
+                </div>
+              </article>
+              <article class="phase" data-phase="3">
+                <span class="phase__num">04 <i>/ 04</i></span>
+                <h3>Órbita</h3>
+                <p>El sistema aprende de ti. Revisas sin castigarte, ajustas sin empezar de cero y el esfuerzo empieza a parecerse a ti.</p>
+                <div class="phase__meta">
+                  <span>Movimiento</span><b>Sostener</b>
+                  <span>Duración</span><b>Toda la vida</b>
+                </div>
+              </article>
+            </div>
+
+            <div class="method__visual" id="methodVisual" aria-hidden="true">
+              <div class="orbit" id="orbit">
+                <span class="orbit__glow"></span>
+                <svg class="orbit__svg" viewBox="0 0 720 720">
+                  <g class="orbit__rot orbit__rot--a">
+                    <circle cx="360" cy="360" r="326" class="orbit__ring orbit__ring--dash"></circle>
+                    <circle cx="360" cy="360" r="310" class="orbit__ring orbit__ring--ticks"></circle>
+                  </g>
+                  <g class="orbit__rot orbit__rot--b">
+                    <circle cx="360" cy="360" r="252" class="orbit__ring orbit__ring--thin"></circle>
+                    <circle cx="360" cy="360" r="236" class="orbit__ring orbit__ring--mini"></circle>
+                  </g>
+                  <circle cx="360" cy="360" r="188" class="orbit__ring orbit__ring--base"></circle>
+                  <circle cx="360" cy="360" r="188" class="orbit__arc" id="orbitArc" transform="rotate(-90 360 360)"></circle>
+                  <g class="orbit__cross">
+                    <line x1="360" y1="20" x2="360" y2="58"></line>
+                    <line x1="360" y1="662" x2="360" y2="700"></line>
+                    <line x1="20" y1="360" x2="58" y2="360"></line>
+                    <line x1="662" y1="360" x2="700" y2="360"></line>
+                  </g>
+                </svg>
+                <div class="orbit__core">
+                  <span>TU</span>
+                  <b>CENTRO</b>
+                  <i></i>
+                </div>
+                <div class="orbit__sats" id="orbitSats">
+                  <div class="sat" data-sat="0"><i></i><span>Espejo</span></div>
+                  <div class="sat" data-sat="1"><i></i><span>Brújula</span></div>
+                  <div class="sat" data-sat="2"><i></i><span>Ritual</span></div>
+                  <div class="sat" data-sat="3"><i></i><span>Órbita</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method__steps" id="methodSteps" role="tablist" aria-label="Movimientos del método">
+            <span class="method__rail"><i id="methodRailFill"></i></span>
+            <button type="button" class="mstep is-active" data-phase="0" role="tab" aria-selected="true"><span class="mstep__dot"></span><span class="mstep__n">01</span><span class="mstep__name">Espejo</span><span class="mstep__desc">Observar</span></button>
+            <button type="button" class="mstep" data-phase="1" role="tab" aria-selected="false"><span class="mstep__dot"></span><span class="mstep__n">02</span><span class="mstep__name">Brújula</span><span class="mstep__desc">Elegir</span></button>
+            <button type="button" class="mstep" data-phase="2" role="tab" aria-selected="false"><span class="mstep__dot"></span><span class="mstep__n">03</span><span class="mstep__name">Ritual</span><span class="mstep__desc">Diseñar</span></button>
+            <button type="button" class="mstep" data-phase="3" role="tab" aria-selected="false"><span class="mstep__dot"></span><span class="mstep__n">04</span><span class="mstep__name">Órbita</span><span class="mstep__desc">Sostener</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SISTEMA (window assembly scroll-driven) ══════════════ -->
+    <section class="system" id="sistema" data-nav="light">
+      <div class="system__pin">
+        <div class="wrap system__head">
+          <div class="system__head-l">
+            <span class="eyebrow"><i>(04)</i> El sistema</span>
+            <h2 class="h2">Cada día deja una <em class="serif">señal.</em></h2>
+          </div>
+          <div class="system__head-r">
+            <i class="vbar"></i>
+            <p class="lead">Tu mapa no es una libreta pasiva. Registra, conecta y te devuelve una lectura que puedes usar <strong>hoy mismo</strong>.</p>
+          </div>
+        </div>
+
+        <div class="system__stage">
+          <div class="rig-outer" id="rigOuter">
+            <div class="rig-fit" id="rigFit">
+              <div class="rig" id="rig">
+                <div class="rig__inner" id="rigInner">
+
+                  <!-- L0 · app base -->
+                  <div class="layer layer--0" data-layer="0">
+                    <div class="layer__paper"></div>
+                    <span class="layer__tag">L0 · BASE</span>
+                    <div class="app">
+                      <div class="app__bar">
+                        <div class="app__crumb">
+                          <span>Crecer</span><i>/</i><b>Mi mapa</b><i>/</i><span>Semana 12</span>
+                        </div>
+                        <div class="app__week">
+                          <button type="button" tabindex="-1" aria-hidden="true">‹</button>
+                          <span>Semana 12 · 16 – 22 mar</span>
+                          <button type="button" tabindex="-1" aria-hidden="true">›</button>
+                        </div>
+                        <div class="app__user">
+                          <span class="app__live"><i></i> En vivo</span>
+                          <span class="app__avatar">M</span>
+                        </div>
+                      </div>
+
+                      <aside class="app__side">
+                        <div class="app__hello">
+                          <span>Buenos días, Marina.</span>
+                          <b>Lunes, 16 de marzo</b>
+                        </div>
+                        <div class="app__nav">
+                          <span class="is-active"><i>◉</i> Hoy</span>
+                          <span><i>◎</i> Mi mapa</span>
+                          <span><i>✦</i> Rituales</span>
+                          <span><i>✎</i> Diario</span>
+                          <span><i>◫</i> Perspectiva</span>
+                        </div>
+                        <div class="app__streak">
+                          <div class="app__streak-top"><span>Racha actual</span><b>12 días</b></div>
+                          <div class="app__streak-days">
+                            <i class="on">L</i><i class="on">M</i><i class="on">X</i><i class="on">J</i><i class="on is-today">V</i><i>S</i><i>D</i>
+                          </div>
+                        </div>
+                        <div class="app__level">
+                          <div><span>Nivel 4 · Raíces</span><b>320 / 500</b></div>
+                          <span class="app__level-bar"><i></i></span>
+                        </div>
+                      </aside>
+
+                      <div class="app__main">
+                        <div class="app__headline">
+                          <div>
+                            <h3>Estás a 3 días de tu mejor racha.</h3>
+                            <p>Constancia 71% · un gesto más y el día ya cuenta.</p>
+                          </div>
+                          <div class="app__ring" aria-hidden="true">
+                            <svg viewBox="0 0 56 56">
+                              <circle class="ring-bg" cx="28" cy="28" r="24"></circle>
+                              <circle class="ring-fg" id="todayRing" cx="28" cy="28" r="24"></circle>
+                            </svg>
+                            <div><b id="todayPct">50%</b><span>del día</span></div>
+                          </div>
+                        </div>
+
+                        <div class="panel panel--habits">
+                          <div class="panel__hd"><span>Rituales de hoy</span><b id="habitCount">2 de 4</b></div>
+                          <div class="habits" id="habitList">
+                            <button type="button" class="habit is-done" data-habit="0" aria-pressed="true">
+                              <span class="habit__check"><i></i></span>
+                              <span class="habit__txt"><b>Agua + luz natural</b><small>Al despertar · 2 min</small></span>
+                              <span class="habit__tag">Cuerpo</span>
+                            </button>
+                            <button type="button" class="habit is-done" data-habit="1" aria-pressed="true">
+                              <span class="habit__check"><i></i></span>
+                              <span class="habit__txt"><b>Bloque de foco profundo</b><small>09:00 – 10:30 · 1 de 2</small></span>
+                              <span class="habit__tag">Mente</span>
+                            </button>
+                            <button type="button" class="habit" data-habit="2" aria-pressed="false">
+                              <span class="habit__check"><i></i></span>
+                              <span class="habit__txt"><b>Caminata sin móvil</b><small>Después de comer · 12 min</small></span>
+                              <span class="habit__tag">Emoción</span>
+                            </button>
+                            <button type="button" class="habit" data-habit="3" aria-pressed="false">
+                              <span class="habit__check"><i></i></span>
+                              <span class="habit__txt"><b>Diario en 3 líneas</b><small>Antes de dormir · 3 min</small></span>
+                              <span class="habit__tag">Propósito</span>
+                            </button>
+                          </div>
+                          <div class="panel__foot">
+                            <span id="habitMsg">Dos gestos hechos. El día ya cuenta.</span>
+                            <span class="panel__kbd">Toca para probar</span>
+                          </div>
+                        </div>
+
+                        <div class="app__slot app__slot--chart">SEÑALES · 7 DÍAS</div>
+                        <div class="app__slot app__slot--a">CHECK-IN</div>
+                        <div class="app__slot app__slot--b">INSIGHT</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- L1 · check-in -->
+                  <div class="layer layer--1" data-layer="1">
+                    <div class="layer__paper"></div>
+                    <span class="layer__tag">L1 · CHECK-IN</span>
+                    <div class="float-card card-checkin">
+                      <div class="card-checkin__hd"><span>Check-in de mañana</span><b>08:10</b></div>
+                      <div class="checkin-row">
+                        <span>Energía</span>
+                        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                        <b>4 / 5</b>
+                      </div>
+                      <div class="checkin-row">
+                        <span>Ánimo</span>
+                        <div class="moods">
+                          <i class="on"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3"/></svg></i>
+                          <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.3 12.2h7.4a2.7 2.7 0 0 0 .3-5.4 4 4 0 0 0-7.6-1 3.2 3.2 0 0 0-.1 6.4Z"/></svg></i>
+                          <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 8.6a5.8 5.8 0 0 1 11.6 0H2.2ZM8 8.6v4.2a1.4 1.4 0 0 0 2.6.7"/></svg></i>
+                          <i><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.4"/><path d="M8 2.6a5.4 5.4 0 0 1 0 10.8Z" fill="currentColor" stroke="none"/></svg></i>
+                        </div>
+                        <b>Con calma</b>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- L2 · señales -->
+                  <div class="layer layer--2" data-layer="2">
+                    <div class="layer__paper"></div>
+                    <span class="layer__tag">L2 · SEÑALES</span>
+                    <div class="float-card card-signals">
+                      <div class="panel__hd">
+                        <span>Señales de la semana</span>
+                        <span class="card-signals__legend"><i></i> constancia <b>+18%</b></span>
+                      </div>
+                      <div class="bars" id="signalBars">
+                        <div class="bars__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        <div class="bar" data-day="L" data-val="72" tabindex="0" role="img" aria-label="Lunes: 72 puntos"><span class="bar__tip">Lun · 72 pts</span><i style="--h:72%;--bd:.05s"></i><b>L</b></div>
+                        <div class="bar" data-day="M" data-val="80" tabindex="0" role="img" aria-label="Martes: 80 puntos"><span class="bar__tip">Mar · 80 pts</span><i style="--h:80%;--bd:.12s"></i><b>M</b></div>
+                        <div class="bar" data-day="X" data-val="64" tabindex="0" role="img" aria-label="Miércoles: 64 puntos"><span class="bar__tip">Mié · 64 pts</span><i style="--h:64%;--bd:.19s"></i><b>X</b></div>
+                        <div class="bar" data-day="J" data-val="88" tabindex="0" role="img" aria-label="Jueves: 88 puntos"><span class="bar__tip">Jue · 88 pts</span><i style="--h:88%;--bd:.26s"></i><b>J</b></div>
+                        <div class="bar is-hero" data-day="V" data-val="92" tabindex="0" role="img" aria-label="Viernes: 92 puntos"><span class="bar__tip">Vie · 92 pts</span><i style="--h:92%;--bd:.33s"></i><b>V</b></div>
+                        <div class="bar" data-day="S" data-val="78" tabindex="0" role="img" aria-label="Sábado: 78 puntos"><span class="bar__tip">Sáb · 78 pts</span><i style="--h:78%;--bd:.4s"></i><b>S</b></div>
+                        <div class="bar" data-day="D" data-val="70" tabindex="0" role="img" aria-label="Domingo: 70 puntos"><span class="bar__tip">Dom · 70 pts</span><i style="--h:70%;--bd:.47s"></i><b>D</b></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- L3 · insight -->
+                  <div class="layer layer--3" data-layer="3">
+                    <div class="layer__paper"></div>
+                    <span class="layer__tag">L3 · INSIGHT</span>
+                    <div class="float-card card-insight">
+                      <div class="card-insight__top"><span class="spark">✦</span> INSIGHT DE LA SEMANA</div>
+                      <p>Tus días con <strong>menos pantalla antes de dormir</strong> terminan un 22% mejor.</p>
+                      <span class="card-insight__link">Ver patrón <i>→</i></span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="system__hint" id="systemHint"><i></i><span id="systemHintText">Desliza para ensamblar tu semana</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ RITUAL BUILDER ══════════════ -->
+    <section class="builder" id="ritual" data-nav="sage">
+      <div class="wrap builder__grid">
+        <div class="builder__copy" data-reveal>
+          <span class="eyebrow"><i>(06)</i> Empieza pequeño</span>
+          <h2 class="h2">Tu primer <em class="serif">ritual</em>,<br>en 30 segundos.</h2>
+          <p class="lead">No hace falta una revolución. Elige un foco, elige tu momento y llévate un plan de siete días diseñado para durar más que tu motivación.</p>
+          <blockquote class="builder__quote">«Lo pequeño, repetido con cariño, se vuelve <em>inevitable</em>.»</blockquote>
+          <ul class="builder__perks">
+            <li><i>✓</i> 2 minutos al día</li>
+            <li><i>✓</i> Sin fuerza de voluntad</li>
+            <li><i>✓</i> Basado en señales, no en culpa</li>
+          </ul>
+        </div>
+
+        <div class="builder__card" id="builderCard" data-reveal style="--d:2">
+          <div class="builder__bar">
+            <span class="builder__bar-title"><i></i> CRECER LAB · RITUAL BUILDER</span>
+            <span class="builder__bar-step" id="builderStepLabel">PASO 1 DE 2</span>
+            <span class="builder__bar-progress"><i id="builderProgress"></i></span>
+          </div>
+          <div class="builder__body">
+
+            <div class="bstep is-active" data-step="1" id="bStep1">
+              <span class="bstep__kicker">01 — El foco</span>
+              <h3>¿Qué quieres cultivar esta semana?</h3>
+              <div class="bgoals" id="bGoals">
+                <button type="button" class="bgoal" data-goal="calma">
+                  <span class="bgoal__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M10 16c2-3 4-3 6 0s4 3 6 0M10 20c2-2 4-2 6 0s4 2 6 0"/></svg></span>
+                  <span class="bgoal__txt"><b>Calma</b><small>Menos ruido mental</small></span>
+                  <i class="bgoal__arrow">→</i>
+                </button>
+                <button type="button" class="bgoal" data-goal="foco">
+                  <span class="bgoal__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="bgoal__txt"><b>Foco</b><small>Atención sin fugas</small></span>
+                  <i class="bgoal__arrow">→</i>
+                </button>
+                <button type="button" class="bgoal" data-goal="energia">
+                  <span class="bgoal__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/></svg></span>
+                  <span class="bgoal__txt"><b>Energía</b><small>Cuerpo despierto</small></span>
+                  <i class="bgoal__arrow">→</i>
+                </button>
+                <button type="button" class="bgoal" data-goal="vinculos">
+                  <span class="bgoal__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="6.5"/><circle cx="20" cy="16" r="6.5"/></svg></span>
+                  <span class="bgoal__txt"><b>Vínculos</b><small>Presencia de verdad</small></span>
+                  <i class="bgoal__arrow">→</i>
+                </button>
+              </div>
+              <p class="bstep__note">Elige con el cuerpo, no con la culpa. ¿Qué te pide atención ahora mismo?</p>
+            </div>
+
+            <div class="bstep" data-step="2" id="bStep2">
+              <button type="button" class="bback" id="bBack">← Cambiar foco</button>
+              <span class="bstep__kicker">02 — El momento</span>
+              <h3 id="bMomentTitle">¿Cuándo te resulta más fácil?</h3>
+              <div class="bmoments" id="bMoments">
+                <button type="button" class="bmoment" data-moment="wake">
+                  <span class="bmoment__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24h20M9 24a7 7 0 0 1 14 0M16 10v3M8 14l2 2M24 14l-2 2M4 18h2M26 18h2"/></svg></span>
+                  <span><b>Al despertar</b><small>Antes de mirar el móvil</small></span>
+                  <i>→</i>
+                </button>
+                <button type="button" class="bmoment" data-moment="pause">
+                  <span class="bmoment__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h14v6a7 7 0 0 1-14 0V6ZM11 27h10M16 19v8M22 9h3a3 3 0 0 1-3 3"/></svg></span>
+                  <span><b>En una pausa</b><small>Entre tarea y tarea</small></span>
+                  <i>→</i>
+                </button>
+                <button type="button" class="bmoment" data-moment="night">
+                  <span class="bmoment__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 19.5A10 10 0 0 1 12.5 8a10 10 0 1 0 11.5 11.5Z"/><path d="M22 6v3M20.5 7.5h3M26 12v2M25 13h2"/></svg></span>
+                  <span><b>Antes de dormir</b><small>Para cerrar el día</small></span>
+                  <i>→</i>
+                </button>
+              </div>
+              <p class="bstep__note" id="bMomentNote">Un buen momento es el que ya ocurre todos los días.</p>
+            </div>
+
+            <div class="bstep" data-step="3" id="bStep3">
+              <div class="bresult" id="bResult">
+                <div class="bresult__top">
+                  <span class="bresult__tag"><i></i> TU RITUAL · 7 DÍAS</span>
+                  <span class="bresult__meta" id="bPlanMeta">Calma · Al despertar</span>
+                </div>
+                <h3 id="bPlanTitle">Tres respiraciones 4-6 antes del móvil</h3>
+                <p class="bresult__desc" id="bPlanDesc"></p>
+                <div class="bresult__days" id="bPlanDays" aria-hidden="true"></div>
+                <ol class="bresult__steps" id="bPlanSteps"></ol>
+                <div class="bresult__actions">
+                  <button type="button" class="btn btn--ink" id="bAdd"><span>Añadir a mi mapa</span><i>→</i></button>
+                  <button type="button" class="bresult__reset" id="bReset">Probar otra combinación</button>
+                </div>
+              </div>
+              <div class="bresult bresult--done" id="bDone" hidden>
+                <span class="bresult__check">✓</span>
+                <h3>Tu ritual ya tiene nombre.</h3>
+                <p id="bDoneText">Lo hemos guardado en tu mapa. Crea tu cuenta para acompañarlo día a día y ver cómo crece.</p>
+                <a href="#empieza" class="btn btn--orange"><span>Crear mi mapa</span><i>→</i></a>
+                <button type="button" class="bresult__reset" id="bReset2">Diseñar otro ritual</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CIENCIA ══════════════ -->
+    <section class="science" id="ciencia" data-nav="dark">
+      <div class="wrap">
+        <div class="sci__head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-reveal><i>(07)</i> La ciencia</span>
+            <h2 class="h2" data-reveal style="--d:1">La ciencia de <em class="serif">crecer.</em></h2>
+          </div>
+          <div class="sci__head-r">
+            <i class="vbar vbar--orange" data-reveal></i>
+            <p class="lead" data-reveal style="--d:2">No es magia. Es neuroplasticidad, atención y repetición bien diseñada. <strong>Toca una cifra</strong> para ver de dónde sale.</p>
+          </div>
+        </div>
+
+        <div class="evidence-list" id="evidenceList">
+
+          <article class="ev is-open" data-ev="0" data-reveal>
+            <div class="ev__axis"><i class="ev__dot"></i></div>
+            <button type="button" class="ev__head" aria-expanded="true" aria-controls="evTrace0">
+              <span class="ev__fig num">37,8<i>×</i></span>
+              <span class="ev__claim">mejor al año si mejoras solo un <strong>1% cada día</strong>.</span>
+              <span class="ev__cite">INTERÉS COMPUESTO · 1,01<sup>365</sup> = 37,78</span>
+              <span class="ev__cta">Ver evidencia <i>+</i></span>
+            </button>
+            <div class="ev__vis" data-vis="compound" aria-hidden="true"></div>
+            <div class="ev__trace" id="evTrace0">
+              <div class="ev__trace-in">
+                <ol>
+                  <li><span>Principio</span><p>La mejora marginal compuesta: lo pequeño repetido deja de ser pequeño.</p></li>
+                  <li><span>Evidencia</span><p>Matemática elemental: 1,01<sup>365</sup> = 37,78 y 0,99<sup>365</sup> = 0,03. Un mismo 1% de diferencia separa crecer de apagarse.</p></li>
+                  <li><span>Aplicación</span><p>Elige un gesto de dos minutos y repítelo. No busques un cambio de vida para el lunes.</p></li>
+                </ol>
+                <p class="ev__source"><i>Fuente</i> Modelo divulgado por James Clear en «Hábitos atómicos» (2018); aritmética elemental.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ev" data-ev="1" data-reveal>
+            <div class="ev__axis"><i class="ev__dot"></i></div>
+            <button type="button" class="ev__head" aria-expanded="false" aria-controls="evTrace1">
+              <span class="ev__fig num">66<i> días</i></span>
+              <span class="ev__claim">es la mediana para que un hábito se sienta automático. <strong>No 21.</strong> Y no pasa nada.</span>
+              <span class="ev__cite">LALLY ET AL. (2010) · 96 PARTICIPANTES · 12 SEMANAS</span>
+              <span class="ev__cta">Ver evidencia <i>+</i></span>
+            </button>
+            <div class="ev__vis" data-vis="days" aria-hidden="true"></div>
+            <div class="ev__trace" id="evTrace1">
+              <div class="ev__trace-in">
+                <ol>
+                  <li><span>Principio</span><p>La automaticidad llega en meseta, no en línea recta.</p></li>
+                  <li><span>Evidencia</span><p>El estudio encontró una mediana de 66 días para alcanzar el máximo de automaticidad, con un rango real de 18 a 254 días según la persona, el hábito y el contexto.</p></li>
+                  <li><span>Aplicación</span><p>Si un día fallas, vuelve al siguiente. El objetivo no es la perfección: es no perder la señal.</p></li>
+                </ol>
+                <p class="ev__source"><i>Fuente</i> Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. &amp; Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. <em>European Journal of Social Psychology</em>, 40(6), 998–1009.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ev" data-ev="2" data-reveal>
+            <div class="ev__axis"><i class="ev__dot"></i></div>
+            <button type="button" class="ev__head" aria-expanded="false" aria-controls="evTrace2">
+              <span class="ev__fig num">×2<i> más</i></span>
+              <span class="ev__claim">probable cumplir una intención si decides <strong>cuándo, dónde y cómo</strong>.</span>
+              <span class="ev__cite">GOLLWITZER &amp; SHEERAN (2006) · 94 ESTUDIOS · d = 0,65</span>
+              <span class="ev__cta">Ver evidencia <i>+</i></span>
+            </button>
+            <div class="ev__vis" data-vis="intent" aria-hidden="true"></div>
+            <div class="ev__trace" id="evTrace2">
+              <div class="ev__trace-in">
+                <ol>
+                  <li><span>Principio</span><p>Las intenciones de implementación: «Cuando X, entonces Y».</p></li>
+                  <li><span>Evidencia</span><p>Un metaanálisis de 94 estudios independientes encontró un efecto medio de d = 0,65 —de moderado a grande— frente a confiar solo en la intención.</p></li>
+                  <li><span>Aplicación</span><p>Completa la frase: «Cuando ______, entonces ______». Escríbela donde ocurre la señal.</p></li>
+                </ol>
+                <p class="ev__source"><i>Fuente</i> Gollwitzer, P. M. &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <em>Advances in Experimental Social Psychology</em>, 38, 69–119.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ev" data-ev="3" data-reveal>
+            <div class="ev__axis"><i class="ev__dot"></i></div>
+            <button type="button" class="ev__head" aria-expanded="false" aria-controls="evTrace3">
+              <span class="ev__fig num">47<i>%</i></span>
+              <span class="ev__claim">del tiempo nuestra mente <strong>divaga</strong> lejos de lo que estamos haciendo.</span>
+              <span class="ev__cite">KILLINGSWORTH &amp; GILBERT (2010) · 250.000 MUESTRAS · SCIENCE</span>
+              <span class="ev__cta">Ver evidencia <i>+</i></span>
+            </button>
+            <div class="ev__vis" data-vis="mind" aria-hidden="true"></div>
+            <div class="ev__trace" id="evTrace3">
+              <div class="ev__trace-in">
+                <ol>
+                  <li><span>Principio</span><p>Una mente que se va, vuelve. Entrenarla es parte del crecimiento.</p></li>
+                  <li><span>Evidencia</span><p>Más de 250.000 muestras de 2.250 adultos mostraron que la mente divaga cerca del 47% del tiempo, y que hacerlo se asocia con una menor felicidad.</p></li>
+                  <li><span>Aplicación</span><p>Antes de abrir el móvil, respira tres veces y nombra lo que sientes. Un minuto basta para empezar.</p></li>
+                </ol>
+                <p class="ev__source"><i>Fuente</i> Killingsworth, M. A. &amp; Gilbert, D. T. (2010). A Wandering Mind Is an Unhappy Mind. <em>Science</em>, 330(6006), 932.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <p class="sci__note" data-reveal>* Cifras y estudios citados con fines divulgativos. Crecer Lab no sustituye asesoramiento psicológico ni médico.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ HISTORIAS ══════════════ -->
+    <section class="stories" id="historias" data-nav="light">
+      <div class="wrap">
+        <div class="stories__head">
+          <div>
+            <span class="eyebrow" data-reveal><i>(08)</i> Historias</span>
+            <h2 class="h2" data-reveal style="--d:1">Historias que <em class="serif">siguen</em><br>creciendo.</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:2">Personas reales —con vidas ocupadas y comienzos torpes— que cambiaron la pregunta. Ya no preguntan «¿qué me falta?», sino «¿qué cuido hoy?».</p>
+        </div>
+
+        <div class="stories__stage" data-reveal>
+          <span class="stories__mark" aria-hidden="true">“</span>
+          <div class="stories__viewport" id="storiesViewport">
+            <div class="stories__track" id="storiesTrack">
+
+              <article class="story is-active">
+                <span class="story__index" aria-hidden="true">01</span>
+                <blockquote>«Antes empezaba <span class="hl">diez cosas cada lunes</span>. Ahora tengo cuatro rituales y una vida que por fin se siente <em>mía</em>.»</blockquote>
+                <div class="story__bottom">
+                  <div class="story__who">
+                    <span class="avatar avatar--sage">MC</span>
+                    <div><b>Marina Colomer</b><span>Diseñadora · Barcelona · 29 años</span></div>
+                  </div>
+                  <div class="story__stats">
+                    <div><b>+41</b><span>días de constancia</span></div>
+                    <div><b>−2 h</b><span>de scroll al día</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story">
+                <span class="story__index" aria-hidden="true">02</span>
+                <blockquote>«Pensaba que me faltaba disciplina. El mapa me enseñó que solo necesitaba <span class="hl">dormir mejor</span> y empezar por algo de <em>dos minutos</em>.»</blockquote>
+                <div class="story__bottom">
+                  <div class="story__who">
+                    <span class="avatar avatar--orange">IA</span>
+                    <div><b>Iker Andrade</b><span>Profesor · Bilbao · 41 años</span></div>
+                  </div>
+                  <div class="story__stats">
+                    <div><b>7,5 h</b><span>de sueño de media</span></div>
+                    <div><b>0</b><span>lunes rotos</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story">
+                <span class="story__index" aria-hidden="true">03</span>
+                <blockquote>«En el hospital todo es urgente. Mi ritual de <span class="hl">tres minutos antes del turno</span> es lo único que me devuelve a <em>mí</em>.»</blockquote>
+                <div class="story__bottom">
+                  <div class="story__who">
+                    <span class="avatar avatar--ink">LF</span>
+                    <div><b>Lucía Ferrer</b><span>Médica residente · Valencia · 27 años</span></div>
+                  </div>
+                  <div class="story__stats">
+                    <div><b>68</b><span>días de racha</span></div>
+                    <div><b>3 min</b><span>de calma al día</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story">
+                <span class="story__index" aria-hidden="true">04</span>
+                <blockquote>«Dejé de medir mi vida en tareas completadas y empecé a medirla en <span class="hl">cómo me siento al final del día</span>. Eso lo cambió <em>todo</em>.»</blockquote>
+                <div class="story__bottom">
+                  <div class="story__who">
+                    <span class="avatar avatar--sand">TR</span>
+                    <div><b>Tomás Rivas</b><span>Fundador · Ciudad de México · 36 años</span></div>
+                  </div>
+                  <div class="story__stats">
+                    <div><b>5</b><span>dimensiones en verde</span></div>
+                    <div><b>15 min</b><span>de revisión semanal</span></div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="stories__controls">
+          <div class="stories__count"><b id="storyCur">01</b><span>/ 04</span></div>
+          <div class="stories__bars" id="storyBars" role="tablist" aria-label="Elegir historia">
+            <button type="button" class="story-bar is-active" data-story="0" aria-label="Historia 1: Marina"><i></i></button>
+            <button type="button" class="story-bar" data-story="1" aria-label="Historia 2: Iker"><i></i></button>
+            <button type="button" class="story-bar" data-story="2" aria-label="Historia 3: Lucía"><i></i></button>
+            <button type="button" class="story-bar" data-story="3" aria-label="Historia 4: Tomás"><i></i></button>
+          </div>
+          <div class="stories__arrows">
+            <button type="button" id="storyPrev" aria-label="Historia anterior">←</button>
+            <button type="button" id="storyNext" aria-label="Siguiente historia">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ MARQUEE ══════════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <span>Empieza pequeño <i>✦</i> Repite a diario <i>✦</i> Revisa cada semana <i>✦</i> Celebra cada paso <i>✦</i></span>
+        <span>Empieza pequeño <i>✦</i> Repite a diario <i>✦</i> Revisa cada semana <i>✦</i> Celebra cada paso <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="faq" id="preguntas" data-nav="light">
+      <div class="wrap faq__grid">
+        <div class="faq__intro">
+          <span class="eyebrow" data-reveal><i>(09)</i> Preguntas</span>
+          <h2 class="h2" data-reveal style="--d:1">Antes de dar<br>el primer paso.</h2>
+          <p class="lead" data-reveal style="--d:2">Las dudas también son señales. Estas son las que más nos llegan.</p>
+          <a href="mailto:hola@crecerlab.com" class="faq__mail" data-reveal style="--d:3"><span>¿Otra pregunta?</span><b>hola@crecerlab.com</b><i>↗</i></a>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true" aria-controls="faqA1"><span class="faq-q__n">01</span><span class="faq-q__t">¿Esto es terapia?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA1"><div><p>No. Crecer Lab es una herramienta de crecimiento, organización y autoconocimiento. No diagnostica ni trata trastornos, y no sustituye la atención de un profesional de la salud mental. Si estás pasando por un momento difícil, pedir ayuda psicológica es también un acto de crecimiento.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2"><span class="faq-q__n">02</span><span class="faq-q__t">No tengo tiempo. ¿Cuánto se necesita?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA2"><div><p>Entre tres y cinco minutos al día. Los rituales están diseñados para durar dos minutos o menos, y la revisión semanal te llevará unos quince. El sistema está pensado para personas ocupadas, no para convertirse en otra obligación más.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3"><span class="faq-q__n">03</span><span class="faq-q__t">¿En qué se diferencia de una app de hábitos?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA3"><div><p>Una app de hábitos suele medir rachas y casillas. Crecer Lab conecta tus rituales con ocho dimensiones de tu vida —cuerpo, mente, emoción, vínculos, propósito, carrera, finanzas y ocio— para ayudarte a entender qué funciona, qué no y por qué. Nos importa cómo te sientes, no solo cuántas casillas marcas.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4"><span class="faq-q__n">04</span><span class="faq-q__t">¿Sirve si no sé muy bien qué quiero?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA4"><div><p>Especialmente. La brújula no viene incluida de fábrica: se construye. Empiezas con una intención pequeña, la pones a prueba con datos reales y la ajustas. No necesitas una gran misión vital para dar el primer paso.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5"><span class="faq-q__n">05</span><span class="faq-q__t">¿Qué hacéis con mis datos?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA5"><div><p>Son tuyos. Nunca los vendemos ni los usamos para entrenar modelos de inteligencia artificial. Puedes exportar tus notas o borrar tu cuenta y toda tu información cuando quieras, con un solo clic y sin preguntas incómodas.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA6"><span class="faq-q__n">06</span><span class="faq-q__t">¿Cuándo podré empezar?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA6"><div><p>Estamos abriendo la beta privada por lotes pequeños para cuidar la experiencia. Si dejas tu email, te escribiremos con tu invitación y tu primer ritual de bienvenida. Sin spam, sin cuentas atrás artificiales.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA7"><span class="faq-q__n">07</span><span class="faq-q__t">¿Puedo cancelar cuando quiera?</span><i class="faq-q__ico"></i></button>
+            <div class="faq-a" id="faqA7"><div><p>Sí. Sin permanencia, sin letra pequeña y sin emails haciendo presión. La beta será gratuita para las primeras personas y, cuando llegue el momento de pagar, costará menos que dos cafés al mes.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CTA FINAL ══════════════ -->
+    <section class="cta" id="empieza" data-nav="orange">
+      <div class="cta__decor" aria-hidden="true">
+        <span class="cta__orbit cta__orbit--1"></span>
+        <span class="cta__orbit cta__orbit--2"></span>
+        <span class="cta__orbit cta__orbit--3"></span>
+        <span class="cta__orbit cta__orbit--4"></span>
+        <span class="cta__sysdot cta__sysdot--1"></span>
+        <span class="cta__sysdot cta__sysdot--2"></span>
+        <span class="cta__sysdot cta__sysdot--3"></span>
+        <span class="cta__watermark">crecer</span>
+      </div>
+      <div class="wrap cta__inner">
+        <span class="eyebrow eyebrow--light" data-reveal>ACCESO ANTICIPADO · BETA 2026</span>
+        <h2 class="cta__title" data-reveal style="--d:1"><span>Tu crecimiento</span><em>empieza hoy.</em></h2>
+        <p class="cta__sub" data-reveal style="--d:2">Únete a la beta privada y recibe tu mapa vivo, tu primer ritual y una carta cada domingo. Sin tarjeta. Sin humo. Solo lo que te ayuda a crecer.</p>
+
+        <form class="cta__form" id="ctaForm" novalidate data-reveal style="--d:3">
+          <div class="cta__field">
+            <label class="sr-only" for="ctaEmail">Tu email</label>
+            <input id="ctaEmail" name="email" type="email" placeholder="tu@email.com" autocomplete="email" inputmode="email" spellcheck="false" required>
+            <button type="submit" class="cta__submit magnetic"><span>Crear mi mapa</span><i>→</i></button>
+          </div>
+          <p class="cta__note" id="ctaNote">Gratis durante la beta · Cancela cuando quieras · Cero spam</p>
+        </form>
+
+        <div class="cta__success" id="ctaSuccess" hidden aria-live="polite">
+          <span class="cta__success-dot"></span>
+          <h3>Ya eres parte del mapa.</h3>
+          <p>Te escribiremos muy pronto con tu invitación y tu primer ritual. Mientras tanto, respira hondo: ya has dado el primer paso.</p>
+        </div>
+        <div class="cta__confetti" id="ctaConfetti" aria-hidden="true"></div>
+
+        <div class="cta__foot" data-reveal style="--d:4">
+          <span>01 — Elige tu intención</span><i></i><span>02 — Recibe tu ritual</span><i></i><span>03 — Mira cómo crece</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer" data-nav="dark">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#inicio" class="footer__logo">Crecer <i>|</i> Lab</a>
+          <p>Un mapa vivo para crecer con intención.<br>Empieza pequeño. Repite. Revisa. Celebra.</p>
+          <a href="mailto:hola@crecerlab.com" class="footer__mail">hola@crecerlab.com <i>↗</i></a>
+        </div>
+        <div class="footer__cols">
+          <div>
+            <span>Explora</span>
+            <a href="#mapa">El mapa</a>
+            <a href="#metodo">El método</a>
+            <a href="#sistema">El sistema</a>
+            <a href="#ciencia">La ciencia</a>
+          </div>
+          <div>
+            <span>Empieza</span>
+            <a href="#ritual">Diseñar un ritual</a>
+            <a href="#historias">Historias</a>
+            <a href="#preguntas">Preguntas</a>
+            <a href="#empieza">Beta privada</a>
+          </div>
+          <div>
+            <span>Legal</span>
+            <button type="button" data-legal="privacidad">Privacidad</button>
+            <button type="button" data-legal="terminos">Términos</button>
+            <button type="button" data-legal="cookies">Cookies</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">crecer</div>
+      <div class="footer__bottom">
+        <span>© 2026 Crecer Lab. Cultivado con calma y constancia.</span>
+        <span class="footer__clock"><i></i> Madrid · <b id="footerClock">12:00</b></span>
+        <button type="button" class="footer__top-btn" id="backTop" aria-label="Volver arriba">↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════ LEGAL DIALOG ══════════════ -->
+  <dialog class="legal" id="legalDialog" aria-labelledby="legalTitle">
+    <button type="button" class="legal__close" id="legalClose" aria-label="Cerrar">✕</button>
+    <span class="eyebrow"><i>CRECER LAB</i></span>
+    <h3 id="legalTitle">Privacidad</h3>
+    <div class="legal__body" id="legalBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/three.min.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/experiences.js" defer></script>
+  <script src="js/hero3d.js" defer></script>
+</body>
+</html>

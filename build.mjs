@@ -14,7 +14,7 @@ writeFileSync('dist/index.html', head('Jesús Aragón — Portfolio web')+`<body
 <div class="views"><button aria-label="Cuadrícula" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg></button><button aria-label="Lista" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button></div></div>
 <section id="projects" aria-label="Proyectos">${sites.map((s,i)=>`<a class="card" data-sector="${s.category}" href="${s.slug}/"><div class="mini" aria-hidden="true"><img loading="lazy" src="previews/${s.slug}.jpg" alt=""></div><div class="caption"><div><h2>${s.name}</h2><p>${s.type}</p></div>${arrow}</div></a>`).join('')}</section>
 <footer>© Jesús Aragón <a href="#">Volver arriba ↑</a></footer></main>
-<dialog><button aria-label="Cerrar">×</button><h2>Jesús Aragón</h2><p>Soy desarrollador de aplicaciones. En este portfolio exploro cómo cambia una web según el negocio, desde la carta de una pizzería hasta el calculador de una carpintería.</p><p>Son 30 proyectos de demostración hechos con HTML, CSS y JavaScript.</p><a href="${email}">j.aragonmonzon@gmail.com ↗</a></dialog>
+<dialog><button aria-label="Cerrar">×</button><h2>Jesús Aragón</h2><p>Soy desarrollador de aplicaciones. En este portfolio exploro cómo cambia una web según el negocio, desde la carta de una pizzería hasta un mapa interactivo de hábitos.</p><p>Son 30 proyectos de demostración hechos con HTML, CSS y JavaScript.</p><a href="${email}">j.aragonmonzon@gmail.com ↗</a></dialog>
 <script src="index.js"></script></body></html>`)
 for(const s of sites){
  if(s.static) continue // public/ ya contiene la web completa

@@ -6,17 +6,17 @@ import {resolve,dirname} from 'node:path'
 import {sites} from './catalog.mjs'
 
 const generated=sites.filter(s=>!s.static)
-test('MUSA conserva sus archivos originales y su script es válido',()=>{
- const source='public/musa/', target='dist/musa/'
+for(const {slug} of sites.filter(s=>s.static))test(slug+' conserva sus archivos y scripts',()=>{
+ const source='public/'+slug+'/', target='dist/'+slug+'/'
  const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>resolve(f.parentPath,f.name).slice(resolve(dir).length+1)).sort()
  assert.deepEqual(files(target),files(source))
  for(const file of files(source))assert(readFileSync(source+file).equals(readFileSync(target+file)),file)
- new Script(readFileSync(target+'app.js','utf8'))
+ for(const file of files(target).filter(f=>f.endsWith('.js')))new Script(readFileSync(target+file,'utf8'))
 })
 test('30 negocios diferentes y un comercio digital',()=>{
   assert.equal(new Set(sites.map(s=>s.slug)).size,30)
   assert.equal(new Set(sites.map(s=>s.type)).size,30)
-  assert.equal(sites.filter(s=>s.category==='Digital').length,1)
+  assert.equal(sites.filter(s=>s.category==='Digital'&&s.type==='Recursos digitales').length,1)
   const home=readFileSync('dist/index.html','utf8')
   for(const s of sites){
     assert(home.includes('href="'+s.slug+'/"'))

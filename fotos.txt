@@ -56,10 +56,7 @@ pup https://images.unsplash.com/photo-1552053831-71594a27632d
 ring https://images.unsplash.com/photo-1511285560929-80b456fea0bc
 road https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1
 salad https://images.unsplash.com/photo-1512621776951-a57141f2eefd
-saw https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8
 sea https://images.unsplash.com/photo-1473116763249-2faaef81ccda
-shelf https://images.unsplash.com/photo-1594026112284-02bb6f3352fe
-shelf2 https://images.unsplash.com/photo-1521587760476-6c12a4b040da
 slice https://images.unsplash.com/photo-1565299624946-b28f40a0ae38
 studio https://images.unsplash.com/photo-1497366754035-f200968a6e72
 style https://images.unsplash.com/photo-1529139574466-a303027c1d8b
@@ -77,4 +74,3 @@ wave https://images.unsplash.com/photo-1455729552865-3658a5d39692
 weds https://images.unsplash.com/photo-1511795409834-ef04bbd61622
 wheel https://images.unsplash.com/photo-1504222490345-c075b6008014
 wheels https://images.unsplash.com/photo-1485965120184-e220f721d03e
-woodshop https://images.unsplash.com/photo-1416339306562-f3d12fefd36f
