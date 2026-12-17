@@ -1,0 +1,8 @@
+/* Kanto Particle Dex · hoja de estilos principal
+   Durante el desarrollo se compone de módulos; tools/build_css.py los fusiona
+   en un único archivo para producción. */
+@import url("base.css");
+@import url("hero-dex.css");
+@import url("collection.css");
+@import url("finale.css");
+@import url("responsive.css");

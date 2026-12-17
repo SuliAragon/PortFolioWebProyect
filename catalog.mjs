@@ -2,6 +2,7 @@
 export const sites = [
   {"slug":"musa","static":true,"name":"MUSA","type":"Moda femenina","category":"Tiendas","colors":["f6e5e9","32151e","941633"],"city":"Barcelona","hours":"Lun a sáb · 10–20 h"},
   {"slug":"crecimiento","static":true,"name":"Crecimiento","type":"Crecer Lab · Hábitos y bienestar","category":"Digital"},
+  {"slug":"particulas","static":true,"name":"Partículas","type":"Kanto Particle Dex · Pokédex interactiva","category":"Digital"},
   {"slug":"apex","name":"Ápex","type":"Taller mecánico","category":"Oficios","colors":["111213","ffffff","ff5019"],"city":"Madrid","hours":"Lun a vie · 08–19 h"},
   {"slug":"trigal","name":"Trigal","type":"Panadería artesana","category":"Gastronomía","colors":["fff1ce","602508","b44215"],"city":"León","hours":"Mar a dom · 07–15 h"},
   {"slug":"pixelwave","name":"Pixelwave","type":"Recursos digitales","category":"Digital","colors":["3331ed","ffffff","d7ff55"],"city":"Online","hours":"Acceso 24 h"},
@@ -28,6 +29,5 @@ export const sites = [
   {"slug":"velo","name":"Velo","type":"Fotografía de bodas","category":"Servicios","colors":["3f312a","fff6ea","fff6ea"],"city":"Córdoba","hours":"Lun a dom · 09–21 h"},
   {"slug":"raiz","name":"Raíz","type":"Jardinería","category":"Oficios","colors":["e3e7c5","213c1f","23512d"],"city":"Toledo","hours":"Lun a vie · 08–16 h"},
   {"slug":"minuto","name":"Minuto","type":"Relojería","category":"Tiendas","colors":["ededed","181818","181818"],"city":"Donostia","hours":"Lun a sáb · 10–20 h"},
-  {"slug":"curva","name":"Curva","type":"Autoescuela","category":"Servicios","colors":["f05a2d","201528","201528"],"city":"Albacete","hours":"Lun a vie · 08–20 h"},
   {"slug":"norte","name":"Norte","type":"Alquiler de material audiovisual","category":"Servicios","colors":["17171e","ffffff","bb97fe"],"city":"Madrid","hours":"Lun a sáb · 09–19 h"}
 ]

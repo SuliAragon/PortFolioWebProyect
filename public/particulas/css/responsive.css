@@ -1,0 +1,270 @@
+/* ═══════════════════════════════════════════════════════════════
+   ADAPTACIÓN · escritorio amplio → tablet → móvil
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1399px) {
+  :root { --edge: 156px; --edge-right: 32px; }
+  .site-header { padding: 0 32px; }
+  .mon-grid { grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 1219px) {
+  :root { --edge: 36px; --edge-right: 28px; }
+  .site-header { padding: 0 28px; }
+  .side-nav { display: none; }
+  .dock { display: inline-flex; }
+  /* Hueco para que el dock flotante no tape los controles de la Pokédex */
+  .section--dex { padding-bottom: 96px; }
+
+  /* Interruptor circular */
+  .mode-toggle {
+    left: 26px; bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 42px; height: 42px; margin: 0; padding: 0;
+    justify-content: center; border-radius: 50%;
+    border: 1px solid var(--glass-border); background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: 0 14px 30px -18px rgba(10, 8, 6, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .mode-toggle__label { display: none; }
+  .mode-toggle__track { width: 24px; height: 14px; border-width: 1.3px; }
+  .mode-toggle__thumb { left: 3px; width: 6px; height: 6px; }
+  html[data-theme="dark"] .mode-toggle__thumb { left: 12px; width: 7px; height: 7px; }
+
+  .page-index { right: 28px; bottom: 22px; }
+
+  .section--grid { padding: 100px 0 112px; }
+  .collection__title-row { gap: 28px; }
+  .collection__intro { width: min(290px, 32vw); }
+
+  /* Finale en pantallas medianas */
+  .section--final { --stage: min(52vh, 36vw, 560px); }
+  .final__stage { left: 63%; }
+  .final__hud { left: 63%; }
+  .final__copy { width: 44%; }
+  .final__title { font-size: clamp(46px, 5.3vw, 76px); }
+  .final__stars-label { top: 108px; }
+  .final { padding-top: 106px; padding-bottom: 92px; }
+}
+
+/* ───────────── Cabecera compacta / buscador como hoja ───────────── */
+@media (max-width: 900px) {
+  .site-header {
+    height: 66px; padding: 0 18px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .site-header::before { height: 86px; }
+  .search-trigger { display: inline-flex; }
+  .header-actions { gap: 8px; }
+  .api-pill { height: 30px; padding: 0 11px; font-size: 8.5px; }
+
+  .search {
+    display: block; position: fixed; z-index: 430;
+    top: 66px; left: 12px; right: 12px; width: auto;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.32s var(--ease-spring), visibility 0s linear 0.32s;
+  }
+  .search.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+    transition: opacity 0.22s ease, transform 0.32s var(--ease-spring), visibility 0s;
+  }
+  .search__field {
+    height: 48px; border-radius: 18px;
+    background: var(--panel-bg);
+    box-shadow: 0 24px 50px -24px rgba(8, 7, 5, 0.55), 0 0 0 1px var(--glass-border);
+  }
+  .search__input { font-size: 15px; padding: 0 48px 0 44px; }
+  .search__kbd { display: none; }
+  .search.is-open .search__clear { display: flex; right: 11px; width: 30px; height: 30px; }
+  .search__panel {
+    position: static; width: 100%; transform: none;
+    margin-top: 8px; border-radius: 20px;
+    background: var(--panel-bg);
+    box-shadow: 0 30px 60px -24px rgba(8, 7, 5, 0.6), 0 0 0 1px var(--glass-border);
+  }
+  .search.is-open .search__panel { transform: none; }
+  .search__hint { display: none; }
+  .search__results { max-height: min(46vh, 360px); }
+  .search__item { padding: 10px 12px; }
+  .search-backdrop {
+    display: block; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .search-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.25s ease; }
+
+  /* Hero móvil / tablet vertical */
+  .section--hero { min-height: 640px; }
+  .hero__corners, .hero__scroll { display: none; }
+  .hero__view { top: 80px; left: 50%; }
+  .hero__stage {
+    left: 50%; top: 38%;
+    width: min(58vw, 34vh); height: min(58vw, 34vh);
+    min-width: 240px; min-height: 240px;
+  }
+  .hero__copy { left: var(--edge); right: var(--edge); bottom: 152px; }
+  .hero__title { font-size: clamp(46px, 11.5vw, 76px); margin-top: 13px; }
+  .hero__aside {
+    left: var(--edge); right: var(--edge); bottom: 86px;
+    width: auto; gap: 0;
+  }
+  .hero__lead { display: none; }
+  .hero__actions { flex-direction: row; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero__actions .btn { height: 42px; padding: 0 17px; font-size: 13px; }
+
+  .dex { padding-left: var(--edge); padding-right: var(--edge); }
+  .collection__title-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .collection__intro { width: 100%; max-width: 480px; }
+  .section--grid { padding: 86px 0 112px; }
+  .collection__title { font-size: clamp(40px, 7.4vw, 66px); }
+  .mon-grid { grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); }
+  .collection__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* ───────────── Pokédex apilada ───────────── */
+@media (max-width: 979px) {
+  .section--dex { padding: 86px 0 110px; align-items: flex-start; }
+  .dex { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 620px; margin: 0 auto; }
+  .dex__main { height: auto; gap: 4px; }
+  .dex__stage { flex: none; height: min(66vw, 430px); min-height: 300px; margin: 4px 0; }
+  .dex__controls { padding: 4px 0 6px; }
+  .phone-card { justify-self: center; max-width: 480px; min-height: 0; width: 100%; }
+  .pc-desc { min-height: 0; }
+
+  /* ───────────── Finale apilado ───────────── */
+  .section--final { --stage: min(72vw, 380px); overflow: visible; }
+  .final {
+    min-height: 0;
+    padding: 96px var(--edge) 108px;
+    display: flex; flex-direction: column;
+  }
+  .final__copy { width: 100%; max-width: 560px; }
+  .final__title { font-size: clamp(44px, 8.8vw, 76px); }
+  .final__lead { margin-top: 20px; font-size: 15px; }
+  .final__stage {
+    position: relative; left: auto; top: auto; transform: none;
+    width: var(--stage); height: var(--stage);
+    margin: 14px auto 8px;
+  }
+  .final__hud { position: static; transform: none; align-self: center; margin: 0 auto 22px; }
+  .final__panel { margin: 0 auto; width: 100%; max-width: 480px; }
+  .final__stars-label { position: static; margin: 26px 0 0; text-align: center; }
+  .final__footer {
+    margin-top: 26px; padding-top: 20px;
+    flex-direction: column; align-items: flex-start; gap: 14px;
+  }
+  .final__panel + .final__footer { margin-top: 26px; }
+}
+
+/* ───────────── Móvil ───────────── */
+@media (max-width: 639px) {
+  :root { --edge: 20px; --edge-right: 20px; }
+  .site-header { padding: 0 14px; height: 62px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand__glyph { width: 21px; height: 21px; }
+  .brand__name { font-size: 13px; letter-spacing: -0.02em; }
+  .brand__arrow { display: none; }
+  .brand__sub { display: none; }
+  .header-actions { gap: 6px; }
+  .search { top: 62px; left: 10px; right: 10px; }
+  .search-trigger { width: 36px; height: 36px; }
+  .api-pill { height: 28px; padding: 0 9px; gap: 5px; font-size: 7.5px; letter-spacing: 0.055em; }
+  .api-pill__dot { width: 5px; height: 5px; }
+  .dock {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 4px; gap: 1px; max-width: calc(100vw - 136px);
+  }
+  .dock__item { padding: 8px 10px; font-size: 11.5px; gap: 5px; }
+  .dock__item .dot { font-size: 13px; }
+  .mode-toggle { left: 16px; width: 40px; height: 40px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .page-index { display: none; }
+  .toast { bottom: 78px; }
+  .hero__view { top: 74px; padding: 7px 12px; gap: 6px; }
+  .hero__view-num { font-size: 19px; min-width: 28px; }
+  .hero__stage { top: 37%; min-width: 220px; min-height: 220px; }
+  .hero__copy { bottom: 148px; }
+  .hero__title { font-size: clamp(44px, 13.4vw, 58px); }
+  .hero__aside { bottom: 80px; }
+  .hero__hint-btn { font-size: 8px; }
+
+  .section--dex { padding: 78px 0 102px; }
+  .dex__top-meta { display: none; }
+  .dex__stage { height: min(84vw, 360px); min-height: 280px; }
+  .stage-corner--br { display: none; }
+  .dex__controls { gap: 8px; }
+  .dex__nav { gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .dex__id-num { font-size: 40px; }
+  .dex__controls .btn--ghost { height: 40px; padding: 0 13px; font-size: 12.5px; gap: 6px; }
+  .phone-card { padding: 22px 20px 17px; border-radius: 28px; }
+  .pc-name { font-size: 36px; }
+  .pc-watermark { font-size: 96px; top: 46px; right: 14px; }
+  .pc-desc { font-size: 14px; }
+  .pc-coil { right: -70px; }
+  .pc-dotgrid { display: none; }
+
+  .section--grid { padding: 74px 0 104px; }
+  .collection__title { font-size: clamp(36px, 10.2vw, 48px); }
+  .collection__title-row { padding-top: 20px; }
+  .collection__intro p { font-size: 13.5px; }
+  .filters {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin-right: calc(var(--edge-right) * -1);
+    padding-right: var(--edge-right);
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+    mask-image: linear-gradient(to right, #000 86%, transparent);
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-chip { flex: none; height: 33px; }
+  .mon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; padding-top: 20px;
+  }
+  .mon-tile { min-height: 244px; padding: 11px 11px 13px; border-radius: 18px; }
+  .mon-tile__art { height: 102px; margin: 2px -6px 2px; }
+  .mon-tile__num { font-size: 19px; }
+  .mon-tile__name { font-size: 15px; }
+  .mon-tile__desc { font-size: 11px; }
+
+  .final { padding: 82px 20px 102px; }
+  .final__title { margin-top: 16px; font-size: clamp(42px, 12.6vw, 58px); }
+  .final__lead { font-size: 14.5px; margin-top: 18px; }
+  .final__stage { margin-top: 8px; }
+  .final__panel { padding: 15px 14px 13px; border-radius: 22px; }
+  .hold-btn { font-size: 13px; padding: 0 13px 0 16px; }
+  .final__hud { margin-bottom: 18px; }
+  .final__stars-label { display: none; }
+  .final__footer { margin-top: 22px; }
+  .final__panel + .final__footer { margin-top: 22px; }
+  .final__footer .mono { font-size: 8px; }
+  .toast { white-space: normal; width: max-content; }
+}
+
+@media (max-width: 370px) {
+  .brand__name { font-size: 12px; }
+  .api-pill { padding: 0 8px; font-size: 7px; }
+  .hero__hint-btn { display: none; }
+  .dex__id { display: none; }
+  .dex__controls .btn--ghost { padding: 0 11px; }
+  .mon-grid { grid-template-columns: 1fr; }
+  .mon-tile { min-height: 230px; }
+  .dock__item { padding: 7px 8px; font-size: 11px; }
+}
+
+/* Pantallas bajas de escritorio: que el finale respire sin cortar el panel */
+@media (min-width: 980px) and (max-height: 760px) {
+  .dex__main { height: clamp(540px, 82vh, 660px); }
+  .phone-card { transform: scale(0.93); transform-origin: center right; }
+  .final { padding-top: 96px; padding-bottom: 72px; }
+  .section--final { --stage: min(52vh, 40vw, 520px); }
+  .final__lead { margin-top: 18px; }
+  .final__title { font-size: clamp(44px, 5vw, 74px); }
+}
+
+/* Accesibilidad de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .hero__scroll-line::after { display: none; }
+}

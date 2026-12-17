@@ -1,6 +1,6 @@
 # Jesús Aragón · Portfolio
 
-Índice y 30 webs ficticias escritas en HTML, CSS y JavaScript. Crecer Lab incluye Three.js en local. Las imágenes y las fuentes se sirven en local.
+Índice y 30 webs ficticias escritas en HTML, CSS y JavaScript. Crecer Lab y Partículas incluyen Three.js en local. Las imágenes y las fuentes se sirven en local.
 
 ## Uso
 
@@ -12,7 +12,7 @@ Con Node.js 24, ejecuta `node server.mjs` y abre http://127.0.0.1:4321/ . Para c
 
 ## Edición
 
-MUSA y Crecimiento se copian desde `public/musa/` y `public/crecimiento/`. Cada entrada del catálogo lleva `static: true` para conservar los archivos originales.
+MUSA, Crecimiento y Partículas se copian desde `public/musa/`, `public/crecimiento/` y `public/particulas/`. Cada entrada del catálogo lleva `static: true` para conservar los archivos originales.
 
 Cada uno de los demás negocios vive en su propio módulo dentro de `pages/`. La función `init` se ejecuta en el navegador y puede usar los controles de `public/business.js`. Los generadores de elementos básicos viven en `pages/ui.mjs` y sus estilos en `public/base.css`.
 

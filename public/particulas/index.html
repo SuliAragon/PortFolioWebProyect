@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-zone="hero">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kanto Particle Dex — 151 Pokémon hechos de partículas</title>
+  <meta name="description" content="Los 151 Pokémon originales de Kanto dibujados con miles de partículas en tiempo real. Pokédex con descripciones en español, datos en vivo de PokéAPI y búsqueda instantánea.">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:title" content="Kanto Particle Dex — Polvo de Pokémon">
+  <meta property="og:description" content="151 especies. Miles de partículas. Cero píxeles quietos. Una Pokédex interactiva hecha con Three.js y PokéAPI.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Cg fill='%23f1efe9'%3E%3Ccircle cx='16' cy='6.5' r='2.1'/%3E%3Ccircle cx='24' cy='10' r='1.8'/%3E%3Ccircle cx='25' cy='19' r='2'/%3E%3Ccircle cx='16' cy='25.5' r='1.8'/%3E%3Ccircle cx='7' cy='21' r='2.1'/%3E%3Ccircle cx='7.5' cy='11' r='1.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e1252b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="data/pokemon-data.js"></script>
+  <script defer src="data/particle-clouds.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/thumbs.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#pokedex">Saltar a la Pokédex</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div id="fallbackStages" hidden aria-hidden="true"></div>
+
+  <!-- ══════════════ CABECERA FIJA ══════════════ -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#inicio" data-nav="inicio" aria-label="Kanto Particle Dex, volver al inicio">
+      <svg class="brand__glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="currentColor">
+          <circle cx="12" cy="3.1" r="1.7"/><circle cx="19.4" cy="7.1" r="1.45"/><circle cx="20" cy="15.2" r="1.6"/>
+          <circle cx="12" cy="20.7" r="1.45"/><circle cx="4.3" cy="16" r="1.7"/><circle cx="4.1" cy="7.9" r="1.45"/>
+        </g>
+        <circle cx="12" cy="12" r="2.7" fill="var(--red)"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Kanto Particle Dex <span class="brand__arrow" aria-hidden="true">→</span></span>
+        <span class="brand__sub">151 especies · Generación I</span>
+      </span>
+    </a>
+
+    <form class="search" id="searchForm" role="search" autocomplete="off" novalidate>
+      <div class="search__field">
+        <svg class="search__icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.7" cy="8.7" r="5.4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="8.7" cy="8.7" r="1.2" fill="currentColor"/>
+        </svg>
+        <label class="sr-only" for="searchInput">Buscar Pokémon por nombre, número, tipo o etiqueta</label>
+        <input class="search__input" id="searchInput" type="search" name="q" placeholder="Busca un Pokémon, un número o un tipo…" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="searchResults" aria-expanded="false">
+        <button class="search__clear" id="searchClear" type="button" aria-label="Borrar búsqueda">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <kbd class="search__kbd" id="searchKbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="search__panel" id="searchPanel" hidden>
+        <div class="search__meta mono"><span id="searchMeta">DESTACADOS</span><span>POKÉAPI · 151</span></div>
+        <ul class="search__results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda"></ul>
+        <div class="search__empty" id="searchEmpty" hidden>
+          <span class="dot">?</span>
+          <p>No hay ningún Pokémon así entre los 151 de Kanto.</p>
+          <span class="mono">Prueba con «Pikachu», «025», «fuego» o «legendario».</span>
+        </div>
+        <div class="search__hint mono" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+          <span><kbd>↵</kbd> abrir</span>
+          <span><kbd>esc</kbd> cerrar</span>
+        </div>
+      </div>
+    </form>
+
+    <div class="header-actions">
+      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Abrir búsqueda" aria-expanded="false" aria-controls="searchForm">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.7" cy="8.7" r="5.4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="8.7" cy="8.7" r="1.2" fill="currentColor"/>
+        </svg>
+      </button>
+      <a class="api-pill" id="apiPill" href="https://pokeapi.co/" target="_blank" rel="noopener" title="Consultar PokéAPI">
+        <span class="api-pill__dot" id="apiDot"></span>
+        <span class="api-pill__text" id="apiText">POKÉAPI</span>
+      </a>
+    </div>
+  </header>
+  <div class="search-backdrop" id="searchBackdrop" hidden></div>
+
+  <!-- ══════════════ NAVEGACIÓN LATERAL (escritorio) ══════════════ -->
+  <nav class="side-nav" aria-label="Secciones de la web">
+    <a class="side-nav__item is-active" href="#inicio" data-nav="inicio" aria-current="true">
+      <span class="side-nav__dot" aria-hidden="true"></span>
+      <span class="side-nav__num dot">01</span><span class="side-nav__label">Inicio</span>
+    </a>
+    <a class="side-nav__item" href="#pokedex" data-nav="pokedex">
+      <span class="side-nav__dot" aria-hidden="true"></span>
+      <span class="side-nav__num dot">02</span><span class="side-nav__label">Pokédex</span>
+    </a>
+    <a class="side-nav__item" href="#coleccion" data-nav="coleccion">
+      <span class="side-nav__dot" aria-hidden="true"></span>
+      <span class="side-nav__num dot">03</span><span class="side-nav__label">Colección</span>
+    </a>
+    <a class="side-nav__item" href="#origen" data-nav="origen">
+      <span class="side-nav__dot" aria-hidden="true"></span>
+      <span class="side-nav__num dot">04</span><span class="side-nav__label">Origen</span>
+    </a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ══════════════ 01 · INICIO ══════════════ -->
+    <section class="section section--hero" id="inicio" data-section="inicio">
+      <div class="hero__corners" aria-hidden="true">
+        <div class="hero__corner hero__corner--left">
+          <span>Kanto Particle Dex</span>
+          <span class="hero__corner-muted">Diseño generativo · Three.js</span>
+        </div>
+        <div class="hero__corner hero__corner--right">
+          <span>Región Kanto</span>
+          <span class="hero__corner-muted">151 especies · 1996—2026</span>
+        </div>
+      </div>
+
+      <div class="hero__view glass-pill" id="heroView">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="mono">VISTA</span>
+        <span class="hero__view-num dot" id="heroViewNum">151</span>
+        <span class="hero__view-sep" aria-hidden="true">/</span>
+        <span class="hero__view-name" id="heroViewName">KANTO</span>
+        <button class="hero__cycle" id="heroCycle" type="button" aria-label="Pausar cambio automático" aria-pressed="false" title="Pausar el cambio automático">
+          <i class="hero__cycle-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="hero__stage stage-box" id="heroStage" aria-hidden="true"></div>
+
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>PARTICLE DEX · REGIÓN KANTO</p>
+        <h1 class="hero__title">Polvo de<br>Pokémon<span class="accent-dot">.</span></h1>
+      </div>
+
+      <div class="hero__aside">
+        <p class="hero__lead">151 especies. Miles de partículas. Cero píxeles quietos: aquí todo son puntos que decidieron ser Pokémon.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink" href="#pokedex" data-scroll="pokedex">Explorar la Pokédex <span class="btn__arrow" aria-hidden="true">↓</span></a>
+          <button class="hero__hint-btn" type="button" id="heroBurstBtn">Toca las partículas <span class="hero__hint-dot" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-label mono">Desliza para empezar</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ══════════════ 02 · POKÉDEX ══════════════ -->
+    <section class="section section--dex" id="pokedex" data-section="pokedex">
+      <div class="dex">
+        <div class="dex__main">
+          <div class="dex__top">
+            <p class="eyebrow"><span class="eyebrow__num dot">02</span> POKÉDEX DE PARTÍCULAS</p>
+            <p class="dex__top-meta mono">ELIGE UNA ESPECIE · <span id="dexCounterTop">001 / 151</span></p>
+          </div>
+
+          <div class="dex__stage stage-box" id="dexStage" role="img" tabindex="-1" aria-label="Partículas formando a Bulbasaur">
+            <span class="stage-corner stage-corner--tl mono"><i aria-hidden="true"></i>PARTICLE VIEW</span>
+            <span class="stage-corner stage-corner--br mono">TOCA PARA DISPERSAR</span>
+            <div class="dex__loader" id="dexLoader" hidden>
+              <span class="spinner-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">SINTONIZANDO PARTÍCULAS</span>
+            </div>
+          </div>
+
+          <div class="dex__controls">
+            <div class="dex__nav">
+              <button class="icon-btn" id="prevBtn" type="button" aria-label="Pokémon anterior" title="Anterior (←)">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11.2 3.2 5.4 9l5.8 5.8M5.8 9h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="icon-btn" id="nextBtn" type="button" aria-label="Pokémon siguiente" title="Siguiente (→)">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.8 3.2 12.6 9l-5.8 5.8M12.2 9h-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="dex__id" aria-hidden="true">
+              <span class="dot dex__id-num" id="dexNumber">001</span>
+              <span class="dex__id-total mono">/ 151</span>
+            </div>
+            <button class="btn btn--ghost" id="randomBtn" type="button" title="Pokémon aleatorio (R)">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M2.5 5.2h2.6c3.8 0 4.6 7.6 8.4 7.6h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M2.5 12.8h2.6c1.2 0 2-.7 2.7-1.7M10.9 6.9c.7-1 1.6-1.7 2.6-1.7h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="m13.2 3.1 2.2 2.1-2.2 2.1M13.2 10.7l2.2 2.1-2.2 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Sorpréndeme</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ficha estilo Nothing -->
+        <aside class="phone-card" id="phoneCard" aria-label="Ficha de Pokédex">
+          <div class="phone-card__decor" aria-hidden="true">
+            <span class="pc-coil"><i></i><i></i><i></i></span>
+            <span class="pc-dotgrid"></span>
+            <span class="pc-glyph pc-glyph--a"></span>
+            <span class="pc-glyph pc-glyph--b"></span>
+            <span class="pc-glyph pc-glyph--c"></span>
+          </div>
+
+          <header class="pc-top">
+            <div class="pc-brand mono">
+              <span class="pc-lens" aria-hidden="true"></span>
+              <span>POKÉDEX</span><span class="pc-slash">/</span><span class="pc-muted">KANTO</span>
+            </div>
+            <div class="pc-entry mono">Nº <span id="cardEntry">001</span></div>
+          </header>
+
+          <div class="pc-watermark dot" id="cardWatermark" aria-hidden="true">001</div>
+
+          <div class="pc-heading">
+            <h2 class="pc-name" id="cardName">Bulbasaur</h2>
+            <p class="pc-genus mono" id="cardGenus">POKÉMON SEMILLA</p>
+          </div>
+
+          <div class="pc-types" id="cardTypes"></div>
+
+          <div class="pc-rule" aria-hidden="true"></div>
+
+          <p class="pc-desc" id="cardDesc">Nace con un extraño bulbo plantado en el lomo que se va desarrollando a medida que el Pokémon crece.</p>
+          <p class="pc-ver mono" aria-label="Edición de la que procede el texto de la Pokédex">
+            <span class="pc-ver__k">Texto Pokédex</span>
+            <span class="pc-ver__sep" aria-hidden="true">·</span>
+            <span class="pc-ver__name" id="cardVer">Leyendas: Z-A</span>
+          </p>
+
+          <dl class="pc-meta">
+            <div><dt class="mono">ALTURA</dt><dd id="cardHeight">0,7 m</dd></div>
+            <div><dt class="mono">PESO</dt><dd id="cardWeight">6,9 kg</dd></div>
+            <div><dt class="mono">HÁBITAT</dt><dd id="cardHabitat">Pradera</dd></div>
+          </dl>
+
+          <div class="pc-rule" aria-hidden="true"></div>
+
+          <div class="pc-stats" id="cardStats" aria-label="Estadísticas base"></div>
+
+          <footer class="pc-foot">
+            <button class="pc-cry" id="cryBtn" type="button" title="Escuchar el grito original de este Pokémon">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M2 7.2v3.6M5 4.4v9.2M8 6.2v5.6M11 2.8v12.4M14 5.6v6.8M16.5 7.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="pc-cry__label">OÍR GRITO</span>
+            </button>
+            <span class="pc-source mono" id="cardSource"><i aria-hidden="true"></i><span>POKÉAPI · EN VIVO</span></span>
+          </footer>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════ 03 · COLECCIÓN ══════════════ -->
+    <section class="section section--grid" id="coleccion" data-section="coleccion">
+      <div class="collection">
+        <header class="collection__head">
+          <div class="collection__kicker-row">
+            <p class="eyebrow"><span class="eyebrow__num dot">03</span> LA COLECCIÓN</p>
+            <p class="collection__count mono" id="collectionCount">MOSTRANDO 151 / 151</p>
+          </div>
+          <div class="collection__title-row">
+            <h2 class="collection__title">Los primeros 151,<br><span class="collection__muted">hechos</span> polvo<span class="accent-dot">.</span></h2>
+            <div class="collection__intro">
+              <p>Cada ficha es una constelación de partículas con su descripción original de la Pokédex. Filtra por tipo, busca etiquetas como «legendario», «inicial» o «fósil», o pulsa una especie para verla en grande.</p>
+              <div class="collection__legend mono">
+                <span><i class="legend-dot" aria-hidden="true"></i>151 especies</span>
+                <span><i class="legend-dot legend-dot--red" aria-hidden="true"></i>800 partículas por ficha</span>
+                <span class="collection__navhint">Flechas ← ↑ ↓ → para navegar</span>
+              </div>
+            </div>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filtrar Pokémon por tipo"></div>
+        </header>
+
+        <div class="mon-grid" id="monGrid"></div>
+
+        <footer class="collection__foot">
+          <p class="mono">FIN DE LA PRIMERA GENERACIÓN · 151 / 151</p>
+          <p class="collection__tease">¿Falta alguno? <button class="text-link" id="missingBtn" type="button">Casi.</button></p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ══════════════ 04 · ORIGEN / FINAL ══════════════ -->
+    <section class="section section--final" id="origen" data-section="origen">
+      <div class="final">
+        <div class="final__copy">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num dot">04</span> EL ORIGEN</p>
+          <h2 class="final__title">Todo vuelve<br>a ser <span class="dot final__dust">polvo.</span></h2>
+          <p class="final__lead">Después de 151 formas, la materia regresa a su estado original. <strong id="finalLeadName">Mew</strong><span id="finalLeadRest">, guardián del código genético de todos los Pokémon,</span> flota aquí como polvo de estrellas.</p>
+        </div>
+
+        <div class="final__stage stage-box" id="finalStage" aria-hidden="true"></div>
+
+        <div class="final__hud" id="finalHud">
+          <span class="live-dot live-dot--red" aria-hidden="true"></span>
+          <span class="dot final__hud-num" id="finalNum">151</span>
+          <span class="final__hud-sep" aria-hidden="true">/</span>
+          <span class="final__hud-name"><strong id="finalName">Mew</strong><em class="mono" id="finalGenus">Pokémon Nueva Especie</em></span>
+        </div>
+
+        <aside class="final__panel" aria-label="Controles del final">
+          <div class="final__panel-head mono">
+            <span id="finalGlyphLabel">GLIFO 151</span>
+            <span class="glyph-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="segmented" role="group" aria-label="Elige la especie que quieres ver">
+            <button class="segmented__btn is-active" type="button" data-final-id="151" aria-pressed="true"><span class="dot">151</span> Mew</button>
+            <button class="segmented__btn" type="button" data-final-id="150" aria-pressed="false"><span class="dot">150</span> Mewtwo</button>
+          </div>
+          <button class="hold-btn" id="holdBtn" type="button">
+            <span class="hold-btn__fill" aria-hidden="true"></span>
+            <span class="hold-btn__label" id="holdLabel">Mantén pulsado para desintegrar</span>
+            <span class="hold-btn__icon" aria-hidden="true"></span>
+          </button>
+          <p class="final__status mono" id="finalStatus">MATERIA ESTABLE · <span>MANTÉN PULSADO O TOCA LAS PARTÍCULAS</span></p>
+        </aside>
+
+        <div class="final__stars-label mono" aria-hidden="true">✦ POLVO DE ESTRELLAS · 151 → 0</div>
+
+        <footer class="final__footer">
+          <p class="mono">DATOS EN VIVO: <a href="https://pokeapi.co/" target="_blank" rel="noopener">POKÉAPI</a> · ILUSTRACIONES: © NINTENDO / GAME FREAK / CREATURES · HECHO CON THREE.JS</p>
+          <a class="text-link text-link--light" href="#inicio" data-nav="inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ CONTROLES FIJOS ══════════════ -->
+  <button class="mode-toggle" id="modeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="true" title="Modo claro / oscuro">
+    <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
+    <span class="mode-toggle__label">Modo</span>
+  </button>
+
+  <div class="page-index" aria-hidden="true">
+    <span class="dot page-index__num" id="pageIndexNum">01</span>
+    <span class="page-index__slash">/</span>
+    <span class="mono">04</span>
+    <span class="page-index__bar"><i id="pageProgress"></i></span>
+  </div>
+
+  <nav class="dock" aria-label="Navegación rápida">
+    <a class="dock__item is-active" href="#inicio" data-nav="inicio"><span class="dot">01</span><span>Inicio</span></a>
+    <a class="dock__item" href="#pokedex" data-nav="pokedex"><span class="dot">02</span><span>Dex</span></a>
+    <a class="dock__item" href="#coleccion" data-nav="coleccion"><span class="dot">03</span><span>151</span></a>
+    <a class="dock__item" href="#origen" data-nav="origen"><span class="dot">04</span><span>Origen</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Esta Pokédex necesita JavaScript para convertir a los 151 Pokémon en partículas.</div>
+  </noscript>
+</body>
+</html>

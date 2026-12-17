@@ -28,7 +28,7 @@ for(const folder of ['',...sites.map(s=>s.slug)]) {
     const file=resolve('dist',folder,'index.html')
     const html=readFileSync(file,'utf8')
     for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-      if(/^(mailto:|tel:|https?:)/.test(url)||url==='#')continue
+      if(/^(data:image|mailto:|tel:|https?:)/.test(url)||url==='#')continue
       if(url.startsWith('#'))assert(html.includes('id="'+url.slice(1)+'"'),url)
       else assert(existsSync(resolve(dirname(file),url,url.endsWith('/')?'index.html':'')),url)
     }
