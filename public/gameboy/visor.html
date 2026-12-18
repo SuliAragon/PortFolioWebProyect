@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Boy · Archivo portátil</title>  <script type="module" crossorigin src="./assets/visor-DvmvXuOq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-CF4oS9SD.js">
+  <link rel="stylesheet" crossorigin href="./assets/visor-Dz6dkyo8.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7 21 17 12 22 3 17 3 7ZM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="front" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2"/><path d="M8.5 6h7v5h-7zM8 16h3m-1.5-1.5v3M15 16h.1"/></symbol>
+<symbol id="side" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="1"/><path d="M12 3v18M7 6v4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2"/><path d="M8.5 3v5h7V3M8.5 13h7v6h-7z"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.3 8.3 0 1 1 .8 6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 10.5h5M10.5 8v5"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M8 8C-1 9-1 16 12 16c13 0 13-7 4-8M9 13l3 3-3 3M12 4v7"/></symbol>
+</defs></svg>
+<div id="stage"><div id="shade"></div><canvas aria-label="Modelo tridimensional interactivo de Game Boy" tabindex="0"></canvas><div id="load">Cargando modelo…</div></div>
+<header><div class="brand"><svg viewBox="0 0 36 32"><path d="M1 9 18 0 35 9 18 18ZM1 13l17 9 17-9v4l-17 9-17-9Zm0 8 17 9 17-9v4l-17 9-17-9Z" fill="currentColor" stroke="none"/></svg>Archivo portátil</div>
+<nav><button id="light" aria-label="Cambiar iluminación"><svg viewBox="0 0 24 24"><use href="#sun"/></svg><span>Luz de estudio</span><svg viewBox="0 0 24 24" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="lights" hidden><button>Luz de estudio</button><button>Luz lateral</button><button>Luz cálida</button></div>
+<button id="help" aria-label="Ayuda">?</button><button id="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button></nav></header>
+<main><div class="year">NINTENDO <i></i> 1989</div><h1>Game <br>Boy</h1><p>DMG-01</p>
+<button id="spec">Ficha técnica <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button></main>
+<aside aria-label="Vistas">
+<section>
+<button aria-label="Perspectiva" aria-pressed="true" data-view="0"><svg viewBox="0 0 24 24"><use href="#cube"/></svg></button>
+<button aria-label="Frontal" data-view="1"><svg viewBox="0 0 24 24"><use href="#front"/></svg></button>
+<button aria-label="Perfil" data-view="2"><svg viewBox="0 0 24 24"><use href="#side"/></svg></button>
+<button aria-label="Trasera" data-view="3"><svg viewBox="0 0 24 24"><use href="#back"/></svg></button>
+</section>
+<section><button id="plus" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="minus" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></section>
+</aside>
+<div id="hint"><svg viewBox="0 0 24 24"><use href="#drag"/></svg> Arrastra para girar <span>·</span> <svg viewBox="0 0 24 24"><use href="#zoom"/></svg> Scroll para ampliar</div>
+<div id="step" hidden></div><footer><button id="play" aria-label="Reproducir despiece"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg></button>
+<div class="caption"><strong>Despiece</strong><output for="range">0%</output></div>
+<div class="track"><input id="range" type="range" min="0" max="100" step=".1" value="0" aria-label="Despiece"><div class="ticks"></div></div>
+<button id="resetBtn" aria-label="Restablecer"><svg viewBox="0 0 24 24"><use href="#reset"/></svg><span>Restablecer</span></button></footer>
+<dialog><button id="close" aria-label="Cerrar">×</button><article></article></dialog>
+</body></html>

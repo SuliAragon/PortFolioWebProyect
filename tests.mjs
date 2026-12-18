@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process'
 import {Script} from 'node:vm'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -6,12 +7,16 @@ import {resolve,dirname} from 'node:path'
 import {sites} from './catalog.mjs'
 
 const generated=sites.filter(s=>!s.static)
-for(const {slug} of sites.filter(s=>s.static))test(slug+' conserva sus archivos y scripts',()=>{
+for(const {slug,modules} of sites.filter(s=>s.static))test(slug+' conserva sus archivos y scripts',()=>{
  const source='public/'+slug+'/', target='dist/'+slug+'/'
  const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>resolve(f.parentPath,f.name).slice(resolve(dir).length+1)).sort()
  assert.deepEqual(files(target),files(source))
  for(const file of files(source))assert(readFileSync(source+file).equals(readFileSync(target+file)),file)
- for(const file of files(target).filter(f=>f.endsWith('.js')))new Script(readFileSync(target+file,'utf8'))
+ for(const file of files(target).filter(f=>f.endsWith('.js'))){
+   const input=readFileSync(target+file,'utf8')
+   if(modules)execFileSync(process.execPath,['--input-type=module','--check'],{input})
+   else new Script(input)
+ }
 })
 test('30 negocios diferentes y un comercio digital',()=>{
   assert.equal(new Set(sites.map(s=>s.slug)).size,30)
