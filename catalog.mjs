@@ -1,5 +1,6 @@
 // Datos del índice y colores base. El contenido de cada negocio vive en pages/.
 export const sites = [
+  {"slug":"playstation","static":true,"modules":true,"name":"PlayStation","type":"Una historia de otra dimensión","category":"Digital"},
   {"slug":"gameboy","static":true,"modules":true,"name":"Game Boy","type":"Exposición interactiva en 3D","category":"Digital"},
   {"slug":"musa","static":true,"name":"MUSA","type":"Moda femenina","category":"Tiendas","colors":["f6e5e9","32151e","941633"],"city":"Barcelona","hours":"Lun a sáb · 10–20 h"},
   {"slug":"crecimiento","static":true,"name":"Crecimiento","type":"Crecer Lab · Hábitos y bienestar","category":"Digital"},
@@ -8,7 +9,6 @@ export const sites = [
   {"slug":"pixelwave","name":"Pixelwave","type":"Recursos digitales","category":"Digital","colors":["3331ed","ffffff","d7ff55"],"city":"Online","hours":"Acceso 24 h"},
   {"slug":"sal","name":"Sal","type":"Escuela de surf","category":"Ocio","colors":["003942","fffde7","ffd338"],"city":"Somo","hours":"Todos los días · 09–19 h"},
   {"slug":"bloque","name":"Bloque","type":"Albañilería","category":"Oficios","colors":["ffce39","191913","191913"],"city":"Zaragoza","hours":"Lun a vie · 08–17 h"},
-  {"slug":"lirio","name":"Lirio","type":"Floristería","category":"Tiendas","colors":["eeddf9","422477","542499"],"city":"Valencia","hours":"Lun a sáb · 09–19 h"},
   {"slug":"ruta-7","name":"Ruta 7","type":"Gasolinera","category":"Servicios","colors":["09162d","ffffff","44f6ce"],"city":"Murcia","hours":"Abierto 24 h"},
   {"slug":"pomodoro","name":"Pomodoro","type":"Pizzería","category":"Gastronomía","colors":["ad2015","fff1cf","fff1cf"],"city":"Cádiz","hours":"Mié a dom · 19–24 h"},
   {"slug":"refugio","name":"Refugio","type":"Hotel de montaña","category":"Ocio","colors":["342b22","fff5dd","e2c295"],"city":"Benasque","hours":"Recepción · 08–22 h"},

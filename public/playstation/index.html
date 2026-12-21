@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYSTATION · Una historia de otra dimensión · 1994 — ∞</title>
+  <script type="module" crossorigin src="./assets/index-C_dEzddQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-lzOg_oO5.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ps" viewBox="0 0 100 78">
+<path fill="#00a0aa" d="M56 49Q77 39 96 48Q106 54 88 60L56 72V63L83 53Q86 50 76 51L56 58Z"/>
+<path fill="#fcb916" d="M56 57V49Q67 44 76 45L76 51Z"/>
+<path fill="#00a290" d="M36 40L9 50Q-12 58 16 65Q27 68 36 65V57L24 61Q10 61 19 56L36 50Z"/>
+<path fill="#ffb913" d="M36 40L9 50Q-5 55 4 60L16 58L36 50Z"/>
+<path fill="#ee2331" d="M37 1L58 7Q76 12 74 31Q73 44 58 39V19Q58 13 53 13V77L37 72Z"/>
+</symbol></defs></svg>
+<header>
+<button id="home" aria-label="Volver a la portada"><svg><use href="#ps"/></svg><span>Archivo<br>PlayStation</span></button>
+<div class="dates">1994 <i></i> ∞</div>
+<nav><button id="trophies" title="Vitrina de trofeos"></button><button id="tour" aria-label="Reproducir recorrido" aria-pressed="false">▷ <span>Recorrido</span></button><button id="sound" aria-label="Sonido" aria-pressed="true"><span><i></i><i></i><i></i><i></i><i></i></span><b>Sonido</b></button>
+<button id="menu">Índice <span></span></button></nav>
+</header>
+<main>
+<canvas id="sky" aria-hidden="true"></canvas>
+<section id="cover">
+<h1 aria-label="PlayStation"><svg viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="280" textLength="453" lengthAdjust="spacingAndGlyphs">PLAY</text><text x="878" y="280" textLength="522" lengthAdjust="spacingAndGlyphs">STATION</text></svg></h1>
+<div class="marks" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M25 5 47 44H3Z"/></svg><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21"/></svg><svg viewBox="0 0 50 50"><path d="M5 5 45 45M5 45 45 5"/></svg><svg viewBox="0 0 50 50"><rect x="5" y="5" width="40" height="40"/></svg></div>
+<div class="claim">Una historia<br><em>de otra dimensión.</em><small>1994 — ∞</small></div>
+<button id="start"><span>▶</span> PRESS START</button>
+<button id="extras">Explorar el museo &nbsp; ↗</button>
+</section>
+<div id="bridge" aria-hidden="true" hidden></div><div id="pages"></div>
+<div id="shadow"></div><canvas id="stage" aria-hidden="true"></canvas>
+<div id="flight" aria-hidden="true">
+<div id="disc">
+<div class="foil"></div>
+<div class="print">
+<svg viewBox="0 0 600 600">
+<defs><path id="arc" d="M 28,300 A272,272 0 1 1 572,300 A272,272 0 1 1 28,300"/></defs>
+<text font-size="9" letter-spacing="1.45"><textPath href="#arc" startOffset="1%">FOR JAPAN ONLY    •    SONY COMPUTER ENTERTAINMENT INC.    •    ALL RIGHTS RESERVED    •    UNAUTHORIZED COPYING, HIRING, RENTING OR BROADCASTING OF THIS DISC IS PROHIBITED.    •    MADE IN JAPAN</textPath></text>
+<text x="300" y="104" text-anchor="middle" font-family="Times New Roman" font-weight="900" font-size="40" letter-spacing="1">SONY</text>
+<use href="#ps" x="248" y="111" width="104" height="80"/>
+<g font-size="13" font-weight="700">
+<text x="75" y="288">SCPS-10001</text><text x="75" y="308">NTSC   J</text><path d="M74 315H162" stroke="black" stroke-width="2"/>
+<text x="480" y="287" text-anchor="middle" font-size="10" letter-spacing="2">COMPACT</text>
+<text x="480" y="310" text-anchor="middle" font-size="30" letter-spacing="-2">disc</text>
+<text x="480" y="322" text-anchor="middle" font-size="9">CD-ROM</text>
+</g>
+<path d="M0 411H600V600H0Z" fill="#121216"/>
+<text x="295" y="486" text-anchor="middle" fill="white" font-size="59" font-family="Arial" letter-spacing="-3">PlayStation</text><text x="442" y="461" fill="white" font-size="14">®</text>
+<text x="300" y="518" text-anchor="middle" fill="white" font-size="12" letter-spacing="1">Sony Computer Entertainment Inc.</text>
+<text x="300" y="542" text-anchor="middle" fill="white" font-size="11">© 1994</text>
+</svg></div>
+<div class="hub"></div>
+</div></div>
+<div id="turntable" hidden><span>↔ &nbsp; Arrastra para girar</span><button id="inspect">Visor 360°</button></div>
+<footer hidden><button id="prev" aria-label="Anterior">↑</button><button id="chapter"></button><div class="rail"><div id="timeline"></div><input id="scrub" aria-label="Progreso" type="range" min="0" max="8" step=".001" value="0"></div><button id="next"></button></footer>
+</main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Cerrar">×</button><h2 id="heading">Índice</h2><div id="features"></div><div id="list"></div><small>Homenaje independiente · Modelos 3D originales · 1994–2023</small></dialog>
+<dialog id="reader" aria-labelledby="readerTitle">
+ <div class="book">
+  <div class="bookHead"><div><div class="kicker" id="edition"></div><h2 id="readerTitle"></h2></div>
+  <div id="readerTabs"></div><button id="leave" aria-label="Cerrar archivo">×</button></div>
+  <div id="sheet" tabindex="0"></div>
+  <div class="bookFoot"><div id="credit"></div><button id="more"></button></div>
+ </div>
+</dialog>
+<div id="boot" hidden aria-hidden="true"><canvas></canvas><div><small></small><strong></strong></div></div>
+<dialog id="museum" aria-label="Museo interactivo">
+<div class="bar"><div id="modes"></div><button id="exitLab" aria-label="Cerrar museo">×</button></div>
+<div id="space"></div>
+</dialog>
+</body></html>
