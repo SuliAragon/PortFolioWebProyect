@@ -36,10 +36,11 @@ function think(key){
 }
 function paintBook(){
   const count=entries=>entries.filter(([id])=>foundIds.has(id)).length
-  const score=count(collection),bonus=count(secrets)
-  $('#miniScore').textContent=score+'/'+collection.length
-  $('#score').textContent=score+' de '+collection.length
-  $('#progress').max=collection.length;$('#progress').value=score
+  const score=totalFound(),bonus=count(secrets)
+  $('#medal').hidden=score!==allFinds.length
+  $('#miniScore').textContent=score+'/'+allFinds.length
+  $('#score').textContent=score+' de '+allFinds.length
+  $('#progress').max=allFinds.length;$('#progress').value=score
   $('#secretCount').textContent=bonus+' de '+secrets.length
   $('#storageNotice').hidden=canSave
   for(const [list,items] of [['regular',collection],['bonus',secrets]]){
@@ -63,6 +64,8 @@ function discover(id){
   foundIds.add(id)
   if(canSave)try{localStorage.setItem(storageKey,JSON.stringify([...foundIds]))}catch{canSave=false}
   paintBook()
+  if(totalFound()===allFinds.length){celebrate();return}
+  vibrateOnce()
   const notice=$('#found')
   notice.textContent=(entry[2]?'★  ':'★  Secreto · ')+entry[1]
   notice.hidden=false
@@ -76,10 +79,7 @@ function setupBook(){
     localStorage.setItem(storageKey,JSON.stringify([...foundIds]))
   }catch{canSave=false}
   paintBook()
-  $('#book').onclick=()=>{
-    openTray(false);$('#found').hidden=$('#thought').hidden=true
-    album.showModal();$('.pages').scrollTop=0
-  }
+  setupExtras()
   $('#closeBook').onclick=()=>album.close()
   album.onclose=()=>{lastInput=nowMs();oldPoint=null;reset()}
   album.onclick=e=>{if(e.target===album)album.close()}

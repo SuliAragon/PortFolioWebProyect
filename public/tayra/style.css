@@ -162,3 +162,67 @@ body:has(#thought:not([hidden])) aside,body:has(#found:not([hidden])) .games,bod
  .eyebrow{display:none}
  #book{height:36px;font-size:12px;padding:0 9px}
 }
+
+/* Historia y controles de la escena */
+#storyButton{margin:0 auto 0 20px;width:auto;padding:0 10px;font:600 15px Arial;pointer-events:auto}
+#credit{position:absolute;left:var(--edge);bottom:2.4%;font:13px Arial;color:#ecdcbf;text-decoration:none}
+#credit:hover,#storyButton:hover{color:var(--gold);text-decoration:underline}
+body.clean :is(#storyButton,#credit,#motion,#victory,#message),#album.story :is(.bookTop,.pages,#bookActions){display:none}
+#motion[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#loading,#victory,#message{position:fixed;z-index:10;text-align:center;pointer-events:none}
+#loading{inset:0;background:#0c1e35;display:grid;place-content:center;color:var(--gold);padding:30px}
+#loading i{display:inline-block;font:36px Arial;animation:paw 1.1s infinite alternate}
+#loading i:nth-child(2){animation-delay:.2s}
+#loading i:nth-child(3){animation-delay:.4s}
+#loading strong{display:block;font:italic bold 23px Georgia;margin-top:18px}
+@keyframes paw{0%,25%{opacity:.15;transform:translateY(4px)}70%,100%{opacity:1;transform:translateY(-8px)}}
+#message,#victory{left:50%;transform:translateX(-50%);background:#09172af5;border:1px solid #ffda7677;border-radius:22px;padding:12px 20px;width:max-content;max-width:92vw}
+#message{top:15%;font-size:14px}
+#victory{bottom:18%;box-shadow:0 10px 40px #0005}
+#victory strong{display:block;font:italic bold 24px Georgia;color:var(--gold);margin:8px}
+#victory span{font-size:14px}
+#victory i{position:absolute;left:50%;top:20%;width:7px;height:13px;background:var(--gold);border-radius:100%}
+.coin{border-radius:50%;background:linear-gradient(135deg,#fff1ad,#e9a629 53%,#ffea8b);box-shadow:inset 0 0 0 4px #ffdc72,inset 0 0 0 6px #a7641b,0 5px 15px #e6ac3344;color:#884510;width:62px;height:62px;display:inline-grid;place-items:center;font-size:32px}
+#medal{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font:italic bold 22px Georgia;margin-bottom:16px}
+#closeBook{z-index:2;background:#142b42}
+#story{padding:38px clamp(21px,5vw,46px);overflow:auto;overscroll-behavior:contain}
+#story h2{margin:14px 0 21px}
+#story h3{margin:24px 0 7px}
+#story p,.gestures{font:16px/1.53 Arial;text-transform:none;letter-spacing:normal;padding:0;margin:0 0 12px;color:#eef3fa}
+#story a{color:var(--gold);font-weight:bold;display:inline-block;margin-top:20px}
+.numbers,.tech{border-left:3px solid var(--gold);padding:8px 14px;color:#ffedc4;line-height:1.55;margin-bottom:12px}
+.numbers strong{display:block;font-size:26px}
+#bookActions{padding:12px 15px;border-top:1px solid #ffffff20;text-align:center}
+#bookActions button{display:inline-flex;width:auto;padding:0 16px;border-radius:32px;font-weight:bold}
+#share{color:#102139;background:var(--gold)}
+#clearScore{color:#ffb5a4}
+#shareNotice{display:block;font-size:13px}
+#shareText{width:100%;margin-top:5px}
+#album [hidden],#loading[hidden],.tools [hidden]{display:none}
+#album:has(#confirmReset:not([hidden])) :is(#share,#restart){display:none}
+@media(max-aspect-ratio:6/5){
+ header{left:14px;right:14px}
+ #storyButton{margin-left:6px;font-size:13px;padding:0 5px}
+ #credit{bottom:2.2%;left:50%;transform:translateX(-50%);font-size:12px}
+ footer{display:none}
+ body.playing footer{display:flex;background:#09172acd;padding:5px 12px;border-radius:16px}
+ body.playing #credit{visibility:hidden}
+ #victory{bottom:18%}
+ .tools{gap:5px}
+ #album{max-height:92dvh}
+ .cue,#thought{bottom:calc(7% + 50px)}
+ .pages li{padding:11px}
+}
+@media(max-width:370px){.logo{font-size:21px}.logo svg{width:28px}.tools button{width:35px;height:35px}}
+@media(max-height:550px){#bookActions{padding:4px}#credit{bottom:5%}.bookTop h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#loading i{animation:none}}
+
+@media(max-aspect-ratio:6/5) and (max-height:740px){
+ main{top:20%;width:min(42vw,20vh)}
+ .cue,#thought{font-size:13px}
+}
+@media(max-width:350px){.logo svg{display:none}}
+#victory:not([hidden])~footer{visibility:hidden}
+body:has(#victory:not([hidden])) :is(aside,#thought){visibility:hidden}
+#confirmReset{font-size:14px}
+#cancelReset{margin-left:6px}

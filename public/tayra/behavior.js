@@ -147,6 +147,7 @@ function advance(t,dt){
   stress=Math.max(0,stress-dt*.032)
   if(action&&t>=actionEnd){
     const ended=action;action=''
+    if(ended==='Despierta'&&toy<0)effect('Sacudida',840)
     if(ended==='¡Ñam!')chooseToy(-1)
     if(ended==='¡Achís!'&&stress>1)effect('Sacudida',990)
   }
@@ -164,6 +165,7 @@ function advance(t,dt){
     think(state)
     $('#sleep').hidden=state!=='Dormida';updateHint()
   }
+  if(action==='¿Me llamas?')return [0,.16]
   if(t<irritatedUntil)return [ignoreDirection*.87,.24]
   if(state==='Dormida'||state==='Bostezo'||toy===5)return [0,0]
   if(state==='Aburrida')return [tx*.35,-.3]
@@ -177,7 +179,9 @@ function poseModel(t,dt){
   const moving=!reduced.matches
   const excited=state==='Contenta'||state==='¡De paseo!'||state==='¡Has vuelto!'||state==='¡Salto!'
   const nap=state==='Dormida',bored=state==='Aburrida',yawning=state==='Bostezo'
-  const yawn=yawning?Math.sin(Math.PI*Math.min(1,age/2.2)):0
+  const yawn=yawning?T.MathUtils.smoothstep(age,0,.92)*(1-T.MathUtils.smoothstep(age,1.18,2.2))*(.96+.04*Math.sin(age*12)):0
+  const listen=action==='¿Me llamas?'?pulse:0
+  const alert=liftEars(toy===0?1:listen,dt,10,.72)
   const wake=action==='Despierta'?pulse:0
   const sneeze=action==='¡Achís!'?Math.sin(phase*Math.PI)*Math.exp(-((phase-.44)**2)/.013):0
   const shake=action==='Sacudida'&&moving?pulse*Math.sin(phase*10*Math.PI):0
@@ -201,18 +205,26 @@ function poseModel(t,dt){
   const smile=softSmile(Math.max(bark,yawn,joy*(.62+pant*.28),grab*.83,cuddle?.21:0,toy===5?.42:0),dt,23,1)
   const wrinkle=Math.max(Math.abs(head.rotation.y)*1.95,sneeze)
   head.rotation.x+=.22*sleep+.091*(bored?1:0)-.26*yawn+.39*sneeze-.093*wake+.12*hide-.125*grab
-  head.rotation.z+=.286*curious+.23*sleep+.14*hide+.19*shake+(toy===5?.138:0)
+  head.rotation.z+=.33*listen+.286*curious+.23*sleep+.14*hide+.19*shake+(toy===5?.138:0)
   head.rotation.y+=.36*shake
   head.position.y+=-.48*sleep-.65*hide-.19*sneeze+.21*wake+bounce+.16*grab
   head.position.x+=hide*.47*Math.tanh(-propX*2)
   if(moving)head.position.y+=joy*.053*Math.sin(t*.012)+.047*sleep*Math.sin(t*.002)
   ears.forEach(p=>{
     const side=Math.sign(p.position.x)
+    p.position.y=.89+.16*alert
+    p.rotation.z+=side*.22*alert
     p.rotation.z+=side*(joy*.112-hide*.092+wake*.15+bounce*.6)+shake*.36
     p.rotation.x+=sneeze*.3
   })
   tag.rotation.z+=shake*.21+curious*.093
   nose.scale.x+=.112*sneeze
+  const follow=toy>=0&&toy<5?1:0
+  nose.position.x=.055*follow*gx
+  nose.position.y+=.038*follow*gy
+  nose.rotation.y=.072*gx*follow
+  head.rotation.x+=.039*yawn*Math.sin(age*4)
+  head.rotation.y+=.028*gx*follow
   const gape=.28*bark+.53*yawn+.18*smile+.091*lick
   current.jaw.rotation.x=gape
   current.mouth.scale.y=1+3.1*gape
@@ -220,7 +232,7 @@ function poseModel(t,dt){
   current.expression.set(wrinkle,smile,lick,gape)
   return {sweep,sleep,hide,wake,smile,yawn,lick,joy,grab,sneeze,closed:Math.max(sleep,yawn*.95,sneeze,bored?.34:0,hide*.39)}
 }
-const softSmile=makeSpring(),settleNap=makeSpring(),settleHide=makeSpring(),settleJoy=makeSpring()
+const liftEars=makeSpring(),softSmile=makeSpring(),settleNap=makeSpring(),settleHide=makeSpring(),settleJoy=makeSpring()
 function makeSpring(){let f;return (...args)=>(f??=spring())(...args)}
 function moveToy(t,dt,pose){
   if(toy<0)return
@@ -291,6 +303,11 @@ function setupPosters(){
 }
 function setupPlay(){
   setupBook()
+  if(touchScreen.matches){
+    $('.cue.call span').textContent='Toca dos veces mi frente'
+    $('.cue.circles span').textContent='Dibuja un círculo con el dedo'
+    $('#tray small').textContent='Elige un objeto y arrástralo con el dedo'
+  }
   setupPosters()
   window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')hoverSince=0})
   document.documentElement.addEventListener('pointerleave',leaveScene)

@@ -374,7 +374,7 @@ function tune(t){
 function resize(){
   const w=innerWidth,h=innerHeight
   const pixels=[2450000,1650000,1050000,640000][quality]
-  const ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(pixels/(w*h)),[1.65,1.25,1,.8][quality])
+  const ratio=Math.min(devicePixelRatio,touchScreen.matches?1.45:1.65,Math.sqrt(pixels/(w*h)),[1.65,1.25,1,.8][quality])
   if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
   for(const geo of coats)geo.setDrawRange(0,3*Math.floor(geo.attributes.position.count/3*[1,.82,.62,.42][quality]))
   renderer.setSize(w,h,false)
@@ -386,6 +386,7 @@ function resize(){
 function point(e){
   if(album.open||!$('#photo').hidden)return
   const dx=(e.clientX-innerWidth/2)/unit/camera.zoom+camera.position.x,dy=(innerHeight/2-e.clientY)/unit/camera.zoom+camera.position.y
+  earGesture(e,dx,dy)
   if(toy<0)trackStroke(e,dx,dy)
   tx=Math.tanh(dx*.54);ty=Math.tanh(dy*.65)
   pointerBehavior(e,dx,dy)
@@ -470,6 +471,7 @@ function animateTayra(t,dt,breath){
   return pet
 }
 
+const winkLeft=spring(),winkRight=spring()
 let respiration=0,focus=0,blinkLag=14
 let last=0,blink=2900,judging=false
 function animate(t){
@@ -478,6 +480,7 @@ function animate(t){
   if(t<1700||elapsed>300||album.open){windowStart=frames=0}
   else tune(t)
   if(album.open){requestAnimationFrame(animate);return}
+  if(celebrationDue&&!document.body.classList.contains("clean")&&$("#photo").hidden)celebrate()
   const smooth=1-Math.exp(-dt*7),fast=1-Math.exp(-dt*28)
   const [targetX,targetY]=advance(t,dt)
   x+=(targetX-x)*smooth;y+=(targetY-y)*smooth;gx+=(targetX-gx)*fast;gy+=(targetY-gy)*fast
@@ -507,7 +510,11 @@ function animate(t){
   const sideEye=toy<0&&state==='Atenta'&&Math.abs(turn)>.85
   if(sideEye&&!judging)think('judge')
   judging=sideEye
-  for(const moveLid of current.lids)moveLid(turn,gy,Math.max(blinkAmount,pet,pose.closed),Math.max(pose.wake,pose.joy*.49,toy===1?.83:0),Math.max(otherBlink,pet,pose.closed))
+  const wink=t<earUntil&&toy<0?earSide:0
+  const left=winkLeft(wink===-1?1:0,dt,24,1)
+  const right=winkRight(wink===1?1:0,dt,24,1)
+  head.rotation.z+=.09*(left-right)
+  for(const moveLid of current.lids)moveLid(turn,gy,Math.max(left,blinkAmount,pet,pose.closed),Math.max(pose.wake,pose.joy*.49,toy===1?.83:0),Math.max(right,otherBlink,pet,pose.closed))
   if(current.tongue){
     const smile=Math.max(toy<0?T.MathUtils.smoothstep(y,.21,.9):0,pose.smile,pose.lick)*(1-pet)*(1-pose.sleep)
     current.tongue.position.set(.36*pose.sweep,-1.247+pose.lick*.58-pose.yawn*.17,2.136+pose.lick*.92)
@@ -527,6 +534,8 @@ function animate(t){
   moveToy(t,dt,pose)
   renderer.render(scene,camera)
   capture(t)
+  if(firstPaint){firstPaint=false;$('#loading')?.remove()}
   requestAnimationFrame(animate)
 }
+let firstPaint=true
 setupPlay();resize();reset();chooseToy(-1);enterScene();requestAnimationFrame(animate)

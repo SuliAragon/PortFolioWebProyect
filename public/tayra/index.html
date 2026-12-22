@@ -2,14 +2,32 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mimo · Tayra</title>
+<title>Tayra · Una beagle en 3D de Jesús Aragón</title>
+<meta name="description" content="Conoce a Tayra, mi beagle en 3D. Acaríciale las orejas, juega con ella y descubre sus 17 reacciones, incluidos cinco secretos.">
+<meta name="theme-color" content="#09182e">
+<link rel="icon" type="image/png" href="tayra.png">
+<link rel="apple-touch-icon" href="tayra.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tayra · La princesa del parque">
+<meta property="og:description" content="Mi beagle ahora también te juzga desde el navegador. ¿Encontrarás los 17 descubrimientos?">
+<meta property="og:url" content="https://suliaragon.github.io/PortFolioWebProyect/tayra/">
+<meta property="og:image" content="https://suliaragon.github.io/PortFolioWebProyect/tayra/tayra-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tayra, la beagle en 3D de Jesús Aragón, mira de reojo sobre un fondo azul noche.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <body>
+<div id="loading" role="status"><div><i>🐾︎</i><i>🐾︎</i><i>🐾︎</i></div><strong>Buscando a Tayra…</strong></div>
+<script>setTimeout(()=>{const el=document.querySelector('#loading strong');if(el)el.textContent='Si Tayra no aparece, comprueba que WebGL está activo y recarga la página.'},14000)</script>
 <div id="dust" aria-hidden="true"></div>
 <canvas aria-label="Tayra en 3D que sigue el puntero"></canvas>
 <header>
 <div class="logo"><svg viewBox="0 0 52 42"><g fill="currentColor" transform="rotate(-10 26 21)"><rect x="2" y="3" width="25" height="36" rx="13"/><rect x="25" y="3" width="25" height="36" rx="13"/></g><g fill="white"><ellipse cx="17" cy="21" rx="4" ry="7"/><ellipse cx="39" cy="17" rx="4" ry="7"/></g></svg>Mimo</div>
+<button id="storyButton" aria-haspopup="dialog" aria-label="Cómo nació el proyecto">El proyecto</button>
 <div class="tools">
+<button id="motion" hidden title="Seguir la inclinación del móvil" aria-label="Seguir la inclinación del móvil" aria-pressed="false"><svg viewBox="0 0 24 24"><g transform="rotate(22 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10V5l4 1m14 8v5l-4-1"/></svg></button>
 <button id="clean" title="Vista limpia (H)" aria-label="Vista limpia" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3L21 21"/></svg></button>
 <button id="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 </div></header>
@@ -36,26 +54,62 @@
     <svg viewBox="0 0 130 82" aria-hidden="true"><path d="M19 11L4 23L21 32M6 23Q63 16 111 25M112 49L126 60L108 70M124 60Q66 68 18 58M37 39L22 40M93 44L108 43"/></svg>
     <span>No me marees…</span>
   </div>
+  <div class="cue ears" hidden>
+    <svg viewBox="0 0 130 82" aria-hidden="true"><path d="M119 69Q103 11 12 23M26 8L10 23L30 33"/></svg>
+    <span>Acaríciame una oreja</span>
+  </div>
+  <div class="cue call" hidden>
+    <svg viewBox="0 0 130 82" aria-hidden="true"><path d="M31 39L10 32M39 22L24 6M39 56L20 67"/></svg>
+    <span>Escribe «Tayra»</span>
+  </div>
   <div class="cue games" hidden>
     <span>¿Jugamos?</span>
     <svg viewBox="0 0 130 82" aria-hidden="true"><path d="M19 6C100 2 110 54 81 49C54 44 88 8 104 42Q111 60 95 76M92 59L94 77L113 72"/></svg>
   </div>
 </aside>
+<output id="message" hidden></output>
+<div id="victory" hidden><div class="coin">★</div><strong>Mejor amigo de Tayra</strong><span>17 de 17 descubrimientos</span></div>
 <div id="thought" hidden></div>
 <dialog id="album" aria-labelledby="bookTitle">
+  <button id="closeBook" aria-label="Cerrar" autofocus>×</button>
+  <article id="story" hidden tabindex="0">
+    <div class="eyebrow">JESÚS ARAGÓN &nbsp; / &nbsp; WEB 3D</div>
+    <h2 id="storyTitle">Cómo nació el proyecto</h2>
+    <p>Quería llevar al navegador una de las cosas que más me hacen reír de mi beagle. A veces Tayra gira la cabeza, entrecierra los ojos y me mira como si estuviera cuestionando todas mis decisiones.</p>
+    <p>Mi primera versión parecía tener sueño. Para recuperar ese gesto separé la mirada del giro de la cabeza. Las pupilas llegan primero al objetivo. Solo cuando la cabeza gira lo suficiente se cierran un poco los párpados y se levanta una ceja.</p>
+    <h3>De Blender al navegador</h3>
+    <p>Modelé a Tayra en Blender con Python. Preparé un exportador que convierte las mallas, normales y colores en datos que JavaScript puede leer directamente. Three.js los dibuja con WebGL y los shaders GLSL animan el pelo y el iris. La experiencia también funciona abriendo el HTML localmente.</p>
+    <h3>Qué hice para ganar fluidez</h3>
+    <p>El pelaje era uno de los elementos más costosos. Reduje cada pelo de tres triángulos a uno, simplifiqué el cálculo de las sombras y ajusté la resolución y la densidad del pelo según el tiempo que tarda cada fotograma.</p>
+    <div class="numbers"><strong>1.001.084 → 529.084</strong> triángulos por fotograma en la escena de prueba</div>
+    <p>En Chrome sobre un Mac con M2 Pro, la versión optimizada alcanzó una media de 60 FPS en tres pruebas de tres segundos con la mirada en movimiento, a 1440 × 900 y densidad simulada 2×. La resolución interna es adaptativa y el resultado depende del dispositivo.</p>
+    <h3>Diseñar para volver</h3>
+    <p>El ratón, los gestos táctiles y la inclinación opcional del móvil controlan la misma escena. Cada descubrimiento tiene un identificador estable. Así puedo ampliar el álbum sin borrar los anteriores. El progreso se guarda en este navegador mediante localStorage.</p>
+    <div class="tech">Blender · Python · HTML · CSS · JavaScript · Three.js · WebGL · GLSL · GitHub Pages</div>
+    <a href="https://suliaragon.github.io/PortFolioWebProyect/">Ver el portfolio de Jesús Aragón ↗</a>
+  </article>
   <div class="bookTop">
-    <button id="closeBook" aria-label="Cerrar descubrimientos" autofocus>×</button>
+
     <div class="eyebrow">★ &nbsp; DESCUBRIMIENTOS &nbsp; ★</div>
     <h2 id="bookTitle">Conoce a Tayra</h2>
-    <div class="meter"><progress id="progress" aria-label="Interacciones descubiertas" max="12" value="0"></progress><strong id="score"></strong></div>
+    <div class="meter"><progress id="progress" aria-label="Interacciones descubiertas" max="17" value="0"></progress><strong id="score"></strong></div>
     <p id="storageNotice" hidden>Este navegador no permite guardar el progreso. Tus hallazgos durarán hasta que cierres o recargues esta página.</p>
   </div>
   <div class="pages" tabindex="0" aria-label="Colección">
+    <div id="medal" hidden><div class="coin">★</div>Mejor amigo de Tayra</div>
     <ul id="regular"></ul>
     <h3>Secretos <small id="secretCount"></small></h3>
     <ul id="bonus"></ul>
+    <h3>Más formas de jugar</h3>
+    <div class="gestures">Escribe «Tayra» en el teclado para llamarla. En el móvil, toca dos veces su frente o desliza un dedo por una oreja. Mantén el dedo sobre la nariz para que olfatee.</div>
+  </div>
+  <div id="bookActions">
+    <button id="share">Compartir resultado</button><button id="restart">Reiniciar</button>
+    <div id="confirmReset" hidden>¿Borrar tus descubrimientos en este navegador?<button id="cancelReset">Cancelar</button><button id="clearScore">Borrar</button></div>
+    <output id="shareNotice"></output><textarea id="shareText" readonly hidden aria-label="Texto para compartir"></textarea>
   </div>
 </dialog>
+<a id="credit" href="https://suliaragon.github.io/PortFolioWebProyect/">Jesús Aragón ↗</a>
 <section id="play" aria-label="Jugar con Tayra">
   <div id="tray" hidden><div id="toys"></div><small>Elige un objeto y muévelo por la escena</small></div>
   <div class="actions">
@@ -69,5 +123,5 @@
 <div id="photo" hidden><img alt="Retrato de Tayra"><div><a download="Tayra.png">Guardar foto</a><button aria-label="Cerrar foto">×</button></div></div>
 <div id="flash"></div>
 <footer><svg viewBox="0 0 24 24"><path d="m4 3 16 10-7 1-3 7Z"/></svg><span>Mueve el cursor</span></footer>
-<script src="vendor/three.min.js"></script><script src="models/Tayra.js"></script><script src="toys.js"></script><script src="album.js"></script><script src="behavior.js"></script><script src="main.js"></script>
+<script src="vendor/three.min.js"></script><script src="models/Tayra.js"></script><script src="toys.js"></script><script src="album.js"></script><script src="behavior.js"></script><script src="extras.js"></script><script src="main.js"></script>
 </body></html>
