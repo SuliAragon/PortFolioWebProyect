@@ -18,11 +18,12 @@ for(const {slug,modules} of sites.filter(s=>s.static))test(slug+' conserva sus a
    else new Script(input)
  }
 })
-test('30 negocios diferentes y un comercio digital',()=>{
-  assert.equal(new Set(sites.map(s=>s.slug)).size,30)
-  assert.equal(new Set(sites.map(s=>s.type)).size,30)
+test('31 proyectos diferentes y un comercio digital',()=>{
+  assert.equal(new Set(sites.map(s=>s.slug)).size,31)
+  assert.equal(new Set(sites.map(s=>s.type)).size,31)
   assert.equal(sites.filter(s=>s.category==='Digital'&&s.type==='Recursos digitales').length,1)
   const home=readFileSync('dist/index.html','utf8')
+  assert.equal(home.match(/class="card"[^>]*href="([^"]+)"/)?.[1],'tayra/')
   for(const s of sites){
     assert(home.includes('href="'+s.slug+'/"'))
     assert(existsSync(s.static?'public/'+s.slug+'/index.html':'pages/'+s.slug+'.mjs'))

@@ -1,6 +1,6 @@
 # Jesús Aragón · Portfolio
 
-Índice y 30 webs ficticias escritas en HTML, CSS y JavaScript. Crecer Lab y Partículas incluyen Three.js en local. Las imágenes y las fuentes se sirven en local.
+Índice y 31 webs escritas en HTML, CSS y JavaScript. Tayra, Crecer Lab y Partículas incluyen Three.js en local. Las imágenes y las fuentes se sirven en local.
 
 ## Uso
 

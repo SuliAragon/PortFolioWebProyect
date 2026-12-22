@@ -1,5 +1,6 @@
 // Datos del índice y colores base. El contenido de cada negocio vive en pages/.
 export const sites = [
+  {"slug":"tayra","static":true,"name":"Tayra","type":"Beagle interactiva en 3D","category":"Digital"},
   {"slug":"playstation","static":true,"modules":true,"name":"PlayStation","type":"Una historia de otra dimensión","category":"Digital"},
   {"slug":"gameboy","static":true,"modules":true,"name":"Game Boy","type":"Exposición interactiva en 3D","category":"Digital"},
   {"slug":"musa","static":true,"name":"MUSA","type":"Moda femenina","category":"Tiendas","colors":["f6e5e9","32151e","941633"],"city":"Barcelona","hours":"Lun a sáb · 10–20 h"},

@@ -1,0 +1,309 @@
+const playButton=document.querySelector('#playButton'),tray=document.querySelector('#tray')
+const playText=playButton.querySelector('span')
+let toy=-1,activeSince=0,lastInput=0,lastPet=-Infinity,irritatedUntil=0,ignoreDirection=1
+let state='Atenta',since=0,action='',actionStart=0,actionEnd=0
+let oldPoint,rotationSum=0,frantic=0,reversals=0,previousRun=0,travel=0
+let affection=0,stress=0,lastBell=0,lastPant=0,tiltSide=1
+let foley,photoDue=0,propX=0,propY=0,lastTarget=0,atRest=false
+const tips=['Mueve la pelota','Acerca el premio','¡De paseo!','¡Baño no!','Acércame el peluche','Pulsa para hacer la foto']
+const nowMs=()=>performance.now()
+function playSound(key){if(enabled)foley?.play(key)}
+function openTray(show){
+  document.body.classList.toggle('tray-open',show)
+  tray.hidden=!show;playButton.setAttribute('aria-expanded',show)
+}
+function chooseToy(i){
+  openTray(false)
+  const t=nowMs()
+  toy=i;activeSince=lastInput=t;photoDue=0;action='';irritatedUntil=0
+  strokeTime=-Infinity;stroke=0;oldPoint=null;frantic=rotationSum=reversals=0
+  $('#photo').hidden=true
+  document.body.classList.toggle('playing',i>=0)
+  $('#putAway').hidden=i<0
+  playText.textContent=i<0?'Jugar':toys[i].name
+  for(const [j,obj] of toys.entries()){
+    obj.visible=i===j
+    $('#toys').children[j].setAttribute('aria-pressed',j===i)
+  }
+  propX=Math.min(2.5,innerWidth/unit*.34);propY=-.84
+  tx=i<0||i===5?0:Math.tanh(propX*.54);ty=i<0||i===5?0:-.34
+  if(i===2||i===0)playSound('bark')
+  if(i===3)playSound('huff')
+  if(i===4)playSound('pet')
+  updateHint()
+}
+function updateHint(){
+  const hint=$('footer span')
+  hint.textContent=toy>=0?tips[toy]:matchMedia('(pointer:coarse)').matches?'Desliza el dedo':'Mueve el cursor'
+  if(state!=='Atenta'&&toy<0)hint.textContent=state
+}
+function cleanView(clean){
+  document.body.classList.toggle('clean',clean)
+  const button=$('#clean')
+  button.setAttribute('aria-pressed',clean)
+  button.title=clean?'Mostrar controles (H)':'Vista limpia (H)'
+  button.setAttribute('aria-label',button.title)
+  if(clean)chooseToy(-1)
+}
+function effect(name,duration,sound){
+  action=name;actionStart=nowMs();actionEnd=actionStart+duration
+  if(sound)playSound(sound)
+}
+function addPet(now){
+  if(now-lastPet>950){
+    affection=Math.min(8,affection+1);stress=Math.max(0,stress-1.6);playSound('pet')
+  }
+  lastPet=now
+}
+function pointerBehavior(e,dx,dy){
+  const t=nowMs()
+  if(t-lastInput>=29000&&toy<0)effect('Despierta',920,'huff')
+  lastInput=t
+  if(e.target!==renderer.domElement){oldPoint=null;return}
+  if(toy>=0){
+    propX=dx;propY=dy
+    if(toy===5){tx=ty=0;return}
+    if(toy===1&&Math.hypot(dx,dy+1.24)<.86&&action!=='¡Ñam!')effect('¡Ñam!',1100,'pet')
+    if(toy===4&&Math.hypot(dx,dy+1.29)<1&&action!=='¡Lo tengo!')effect('¡Lo tengo!',1800,'bark')
+    return
+  }
+  if(e.type==='pointerdown'){
+    openTray(false)
+    const ray=new T.Raycaster()
+    ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera)
+    const center=current.nose.getWorldPosition(new T.Vector3())
+    const nearNose=Math.hypot((dx-center.x)/.61,(dy-center.y)/.49)<1
+    if((nearNose||ray.intersectObject(current.nose,true).length)&&action!=='¡Achís!'){
+      effect('¡Achís!',1080,'sneeze');stress=Math.min(6,stress+.5);return
+    }
+  }
+  const r=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)
+  if(oldPoint&&t-oldPoint.time<245){
+    const elapsed=t-oldPoint.time
+    const stepX=dx-oldPoint.x,stepY=dy-oldPoint.y
+    const dist=Math.hypot(stepX,stepY)
+    let arc=angle-oldPoint.angle
+    if(arc>Math.PI)arc-=2*Math.PI
+    if(arc<-Math.PI)arc+=2*Math.PI
+    if(r>.63&&oldPoint.r>.63&&Math.abs(arc)<1.17)rotationSum+=arc
+    else rotationSum=0
+    if(Math.abs(rotationSum)>5.32&&t>irritatedUntil){
+      tiltSide=Math.sign(rotationSum);effect('Curiosa',2700);rotationSum=frantic=reversals=0
+    }
+    const signed=Math.abs(stepX)>Math.abs(stepY)?stepX:stepY
+    if(Math.sign(signed)!==Math.sign(previousRun)&&Math.abs(previousRun)>1.65){
+      reversals++;previousRun=0
+    }
+    previousRun+=signed
+    frantic=Math.max(0,frantic-elapsed*.009)+dist
+    if(frantic>12&&reversals>=3&&Math.abs(rotationSum)<2&&t>irritatedUntil+1300&&t>lastPet+1000&&t>actionEnd){
+      stress=Math.min(6,stress+1.5)
+      irritatedUntil=t+1900+stress*230;ignoreDirection=dx>0?-1:1
+      effect('Indignada',irritatedUntil-t,'huff')
+      frantic=reversals=0
+    }
+    travel+=dist
+    if(travel>4&&t-lastBell>1300){lastBell=t;travel=0;playSound('bell')}
+  }else rotationSum=frantic=reversals=previousRun=0
+  oldPoint={x:dx,y:dy,r,angle,time:t}
+}
+function advance(t,dt){
+  stress=Math.max(0,stress-dt*.032)
+  if(action&&t>=actionEnd){
+    const ended=action;action=''
+    if(ended==='¡Ñam!')chooseToy(-1)
+    if(ended==='¡Achís!'&&stress>1)effect('Sacudida',990,'shake')
+  }
+  const idle=t-lastInput
+  if(!action&&toy<0&&idle>11300&&idle<12500&&state!=='Sacudida'&&!atRest){
+    effect('Sacudida',980,'shake');atRest=true
+  }
+  if(idle<1000)atRest=false
+  const resting=idle>=29000?'Dormida':idle>=24200&&idle<26400?'Bostezo':idle>=15500?'Aburrida':''
+  const next=action||(toy>=0?['Contenta','Relamiéndose','¡De paseo!','Escondida','Juguetona','Posando'][toy]:
+    resting||(t-lastPet<2100+affection*300?'Mimosa':stress>2?'Recelosa':affection>=2?'Contenta':'Atenta'))
+  if(next!==state){
+    state=next;since=t
+    if(state==='Bostezo')playSound('yawn')
+    $('#sleep').hidden=state!=='Dormida';updateHint()
+  }
+  if(['Contenta','¡De paseo!'].includes(state)&&t-lastPant>3700){
+    playSound('pant');lastPant=t
+  }
+  if(t<irritatedUntil)return [ignoreDirection*.87,.24]
+  if(state==='Dormida'||state==='Bostezo'||toy===5)return [0,0]
+  if(state==='Aburrida')return [tx*.35,-.3]
+  if(toy===3)return [-tx*.64,-.43]
+  if(action==='¡Lo tengo!'||action==='¡Ñam!')return [0,-.04]
+  return [tx,ty]
+}
+function poseModel(t,dt){
+  const age=(t-since)/1000,phase=T.MathUtils.clamp((t-actionStart)/Math.max(1,actionEnd-actionStart),0,1)
+  const pulse=Math.sin(Math.PI*phase)
+  const moving=!reduced.matches
+  const excited=state==='Contenta'||state==='¡De paseo!'
+  const nap=state==='Dormida',bored=state==='Aburrida',yawning=state==='Bostezo'
+  const yawn=yawning?Math.sin(Math.PI*Math.min(1,age/2.2)):0
+  const wake=action==='Despierta'?pulse:0
+  const sneeze=action==='¡Achís!'?Math.sin(phase*Math.PI)*Math.exp(-((phase-.44)**2)/.013):0
+  const shake=action==='Sacudida'&&moving?pulse*Math.sin(phase*10*Math.PI):0
+  const cuddle=state==='Mimosa'
+  const curious=action==='Curiosa'?tiltSide*Math.sin(phase*3*Math.PI)*pulse:0
+  const pant=excited?.5+.5*Math.sin(t*.012):0
+  const {head,ears,tag,nose}=current
+  const sleep=settleNap(nap?1:0,dt,7,.93)
+  const hide=settleHide(toy===3?1:0,dt,7,.85)
+  const joy=settleJoy(excited?1:0,dt,9,.8)
+  const bounce=toy===2&&moving?.28*Math.abs(Math.sin(age*7)):0
+  const grab=action==='¡Lo tengo!'?pulse:0
+  const lick=toy===1?Math.max(0,Math.sin(age*5.4))**3:0
+  const smile=Math.max(yawn,joy*(.62+pant*.28),grab*.83,cuddle?.21:0,toy===5?.42:0)
+  const wrinkle=Math.max(Math.abs(head.rotation.y)*1.95,sneeze)
+  head.rotation.x+=.22*sleep+.091*(bored?1:0)-.26*yawn+.39*sneeze-.093*wake+.12*hide-.125*grab
+  head.rotation.z+=.286*curious+.23*sleep+.14*hide+.19*shake+(toy===5?.138:0)
+  head.rotation.y+=.36*shake
+  head.position.y+=-.48*sleep-.65*hide-.19*sneeze+.21*wake+bounce+.16*grab
+  head.position.x+=hide*.47*Math.tanh(-propX*2)
+  if(moving)head.position.y+=joy*.053*Math.sin(t*.012)+.047*sleep*Math.sin(t*.002)
+  ears.forEach(p=>{
+    const side=Math.sign(p.position.x)
+    p.rotation.z+=side*(joy*.112-hide*.092+wake*.15+bounce*.6)+shake*.36
+    p.rotation.x+=sneeze*.3
+  })
+  tag.rotation.z+=shake*.21+curious*.093
+  nose.scale.x+=.112*sneeze
+  const gape=.53*yawn+.18*smile+.091*lick
+  current.jaw.rotation.x=gape
+  current.mouth.scale.y=1+3.1*gape
+  current.mouth.position.y=-1.24-.41*gape
+  current.expression.set(wrinkle,smile,lick,gape)
+  return {sleep,hide,wake,smile,yawn,lick,joy,grab,sneeze,closed:Math.max(sleep,yawn*.95,sneeze,bored?.34:0,hide*.39)}
+}
+const settleNap=makeSpring(),settleHide=makeSpring(),settleJoy=makeSpring()
+function makeSpring(){let f;return (...args)=>(f??=spring())(...args)}
+function moveToy(t,dt,pose){
+  if(toy<0)return
+  const obj=toys[toy],age=(t-activeSince)/1000
+  const margin=.49
+  const px=T.MathUtils.clamp(propX,camera.left+camera.position.x+margin,camera.right+camera.position.x-margin)
+  const py=T.MathUtils.clamp(propY,camera.bottom+camera.position.y+margin,camera.top+camera.position.y-margin)
+  const hold=action==='¡Lo tengo!'||action==='¡Ñam!'
+  const target=hold?new T.Vector3(0,-1.62,3.54).applyQuaternion(current.head.quaternion).add(current.head.position):new T.Vector3(px,py,4.7)
+  if(toy===5){target.x=1.98;target.y=-1.52}
+  if(age<.095)obj.position.copy(target)
+  obj.position.lerp(target,1-Math.exp(-dt*17))
+  obj.rotation.z=obj.userData.angle+(reduced.matches?0:toy===0?px*-.66:Math.sin(age*3)*.1)
+  obj.rotation.y=hold?current.head.rotation.y:0
+  const eaten=action==='¡Ñam!'?1-T.MathUtils.smoothstep(t-actionStart,180,725):1
+  obj.scale.setScalar((toy===4?.86:.644)*eaten)
+  obj.visible=eaten>0&&!photoDue&&$('#photo').hidden
+}
+function takePhoto(){
+  if(photoDue||!$('#photo').hidden)return
+  photoDue=nowMs()+490;effect('Posando',1450)
+}
+function capture(t){
+  if(!photoDue||t<photoDue)return
+  photoDue=0
+  const src=renderer.domElement,out=document.createElement('canvas')
+  out.width=out.height=Math.min(src.width,src.height)
+  const ctx=out.getContext('2d'),n=out.width
+  const bg=ctx.createRadialGradient(n*.56,n*.39,0,n*.5,n*.5,n*.76)
+  bg.addColorStop(0,current.light);bg.addColorStop(1,current.bg)
+  ctx.fillStyle=bg;ctx.fillRect(0,0,n,n)
+  const left=T.MathUtils.clamp(src.width*originX/innerWidth-n/2,0,src.width-n)
+  const top=T.MathUtils.clamp(src.height*originY/innerHeight-n*.39,0,src.height-n)
+  ctx.drawImage(src,left,top,n,n,0,0,n,n)
+  $('#photo img').src=$('#photo a').href=out.toDataURL()
+  $('#photo').hidden=false
+  if(!reduced.matches)$('#flash').animate([{opacity:.64},{opacity:0}],{duration:280})
+  playSound('photo')
+}
+function shortcuts(e){
+  if(e.repeat)return
+  if(e.key==='Escape'){
+    if(!$('#photo').hidden)$('#photo').hidden=true
+    else if(!tray.hidden)openTray(false)
+    else if(toy>=0)chooseToy(-1)
+    else cleanView(false)
+  }
+  if(e.key.toLowerCase()==='h')cleanView(!document.body.classList.contains('clean'))
+  if(document.body.classList.contains('clean'))return
+  if(e.key.toLowerCase()==='j')openTray(tray.hidden)
+  if(e.key>='1'&&e.key<='6'&&e.key.length===1)chooseToy(Number(e.key)-1)
+  if(toy===5&&e.code==='Space'&&e.target===document.body){e.preventDefault();takePhoto()}
+}
+function setupPosters(){
+  const cues=[...document.querySelectorAll('aside .cue')]
+  let active=0
+  setInterval(()=>{
+    if(document.hidden||toy>=0||!tray.hidden||document.body.classList.contains('clean'))return
+    cues[active].hidden=true
+    active=(active+1)%cues.length
+    const cue=cues[active]
+    cue.hidden=false
+    if(reduced.matches)return
+    cue.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:420,easing:'ease-out'})
+    const path=cue.querySelector('path')
+    const length=path.getTotalLength()
+    path.animate([{strokeDashoffset:length,strokeDasharray:String(length)},{strokeDashoffset:0,strokeDasharray:String(length)}],{duration:650,easing:'ease-out'})
+  },5200)
+}
+function setupPlay(){
+  setupPosters()
+  playButton.onclick=()=>openTray(tray.hidden)
+  $('#putAway').onclick=()=>chooseToy(-1)
+  $('#clean').onclick=()=>cleanView(!document.body.classList.contains('clean'))
+  $('#photo button').onclick=()=>{$('#photo').hidden=true}
+  window.addEventListener('keydown',shortcuts)
+  document.addEventListener('pointerdown',e=>{
+    if(!$('#play').contains(e.target))openTray(false)
+  })
+  renderer.domElement.addEventListener('click',()=>{
+    if(toy===5)takePhoto()
+  })
+  setupDust()
+}
+
+const dustLayers=[]
+function setupDust(){
+  const dust=$('#dust')
+  const layers=[
+    {count:80,size:1.6,speed:30,opacity:.55},
+    {count:42,size:3.1,speed:20,opacity:.85},
+    {count:14,size:7,speed:14,opacity:.42}
+  ]
+  layers.forEach(({count,size,speed,opacity},depth)=>{
+    const layer=document.createElement('div')
+    layer.className='dust-layer'
+    for(let i=0;i<count;i++){
+      const dot=document.createElement('span')
+      const r=size*(.65+Math.random()*.77)
+      const period=speed*(.75+Math.random()*.65)
+      Object.assign(dot.style,{
+        left:Math.random()*100+'%',top:Math.random()*100+'%',
+        width:r+'px',height:r+'px',
+        animationDuration:period+'s',animationDelay:-Math.random()*period*2+'s'
+      })
+      dot.style.setProperty('--sway',(Math.random()-.5)*95+'px')
+      dot.style.setProperty('--rise',-(55+Math.random()*135)+'px')
+      dot.style.setProperty('--shine',opacity*(.55+Math.random()*.45))
+      layer.append(dot)
+    }
+    dust.append(layer)
+    dustLayers.push(layer)
+  })
+}
+function moveDust(x,y){
+  dustLayers.forEach((layer,i)=>{
+    const distance=[5,14,30][i]
+    layer.style.transform='translate3d('+(-x*distance)+'px,'+(y*distance)+'px,0)'
+  })
+}
+function enterScene(){
+  if(reduced.matches)return
+  renderer.domElement.animate([{opacity:.05,scale:1.074,filter:'blur(8px)'},{opacity:1,scale:1,filter:'blur(0px)'}],{duration:510,easing:'ease-out'})
+  $('main').animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:560,easing:'ease-out'})
+  $('.swash').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:440,delay:260,fill:'backwards'})
+  $('aside').animate([{opacity:0},{opacity:1}],{duration:520,delay:360,fill:'backwards'})
+}
