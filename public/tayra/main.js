@@ -1,11 +1,12 @@
 const $=s=>document.querySelector(s),T=THREE
-const renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true})
+const renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:"high-performance"})
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,60)
 camera.position.z=15
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 // Soft sky bounce and a warmer floor. Keep the shadow side darker than the key.
-scene.add(new T.HemisphereLight(0xe3edff,0xffbfaa,.726))
+const sky=new T.HemisphereLight(0xe3edff,0xffbfaa,.726)
+scene.add(sky)
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=1.03
 function light(color,power,x,y,z){
@@ -13,7 +14,7 @@ function light(color,power,x,y,z){
   l.position.set(x,y,z);scene.add(l);return l
 }
 const key=light(0xfff1de,2.58,-6.8,5.5,4.7)
-key.castShadow=true;key.shadow.mapSize.set(2048,2048)
+key.castShadow=true;key.shadow.mapSize.set(1024,1024)
 key.shadow.normalBias=.021;key.shadow.bias=-.0002
 light(0xffdbac,4.25,4.8,3.1,-5.7)
 light(0xcddeff,.515,5,1.5,4)
@@ -62,21 +63,21 @@ float angle=atan(iris.y,iris.x);
 float streaks=.84+.11*sin(angle*96.+sin(angle*33.)*5.)+.08*sin(angle*157.);
 vec3 hue=dog>.5?vec3(.445,.163,.036):vec3(.404,.18,.88);
 vec3 pigment=hue*streaks*(.53-.48*iris.y)*(1.-smoothstep(.72,1.,r));
-pigment=mix(vec3(.009,.004,.009),pigment+.013,smoothstep(.57,.63,r));
+pigment=mix(vec3(.009,.004,.009),pigment+.013,smoothstep(.57+pupil,.63+pupil,r));
 if(dog>.5){
   float fibres=sin(angle*71.+4.*sin(angle*33.)+r*8.);
-  float amber=smoothstep(.57,.745,r)*(1.-smoothstep(.755,.946,r));
+  float amber=smoothstep(.57+pupil,.745+pupil*.7,r)*(1.-smoothstep(.755,.946,r));
   pigment+=vec3(.29,.105,.018)*amber*(.51-.43*iris.y)*(.86+.36*fibres);
 }
 vec3 base=mix(pigment,dog>.5?vec3(.812,.711,.617):vec3(1.,.93,.98),smoothstep(.97,1.,r));
-base*=.49+.51*smoothstep(.0,.54,edge-uvEye.y);
+base*=.395+.605*smoothstep(.0,.54,edge-uvEye.y);
 base+=vec3(.093,.109,.15)*smoothstep(.1,.8,iris.y)*step(r,1.);
 if(dog>.5){
   iris+=.23*aim;
   base+=vec3(.212,.256,.29)*exp(-17.*dot(iris+vec2(.35,-.21),iris+vec2(.35,-.21)));
   base+=vec3(.33,.21,.11)*(1.-smoothstep(.0,.068,abs(uvEye.y+edge-.071)))*(1.-abs(uvEye.x));
 }
-base+=1.75*(1.-smoothstep(.147,.173,distance(iris,vec2(-.29,dog>.5?-.035:.37))));
+base+=1.92*(1.-smoothstep(.147,.173,distance(iris,vec2(-.29,dog>.5?-.035:.37))));
 base+=.83*(1.-smoothstep(.061,.085,distance(iris,vec2(.34,-.32))));
 base+=.97*(1.-smoothstep(.035,.056,distance(iris,vec2(-.52,dog>.5?-.08:.23))));
 diffuseColor.rgb=base;
@@ -92,19 +93,19 @@ function softenShadows(mat){
     const end=source.indexOf('#elif',start+1)
     if(start<0||end<0)return
     const filter=`#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
-      shadow=0.;
-      for(int tap=0;tap<16;tap++){
-        float t=float(tap)+.5;
-        vec2 disk=vec2(cos(t*2.39996),sin(t*2.39996))*sqrt(t)*3.3;
-        shadow+=texture2DCompare(shadowMap,shadowCoord.xy+disk/shadowMapSize,shadowCoord.z)/16.;
-      }
+      vec2 d=vec2(1.7,-1.7)/shadowMapSize;
+      shadow=.2*(texture2DCompare(shadowMap,shadowCoord.xy,shadowCoord.z)
+        +texture2DCompare(shadowMap,shadowCoord.xy+d.xx,shadowCoord.z)
+        +texture2DCompare(shadowMap,shadowCoord.xy-d.xx,shadowCoord.z)
+        +texture2DCompare(shadowMap,shadowCoord.xy+d.xy,shadowCoord.z)
+        +texture2DCompare(shadowMap,shadowCoord.xy-d.xy,shadowCoord.z));
     `
     shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',source.slice(0,start)+filter+source.slice(end))
   }
 }
 function material(kind,eye,person){
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,envMapIntensity:kind==="metal"?.74:.31,
-    roughness:({lens:.218,metal:.33,ceramic:.39,eye:.32,hair:.43,fur:.97,nose:.302})[kind]||.69,
+    roughness:({lens:.218,metal:.33,ceramic:.39,eye:.32,hair:.43,fur:.97,nose:.265})[kind]||.69,
     metalness:kind==='metal'?.36:0})
   if(kind==='glint'||kind==='light')return new T.MeshBasicMaterial({vertexColors:true})
   if(kind==='metal'&&person.name==='Tayra'){
@@ -122,8 +123,8 @@ function material(kind,eye,person){
       shader.vertexShader='varying vec3 vLocal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLocal=position;')
       let f='varying vec3 vLocal;\n'+shader.fragmentShader
       if(eye){
-        Object.assign(shader.uniforms,{info:{value:new T.Vector4(...eye.slice(0,4))},side:{value:eye[4]},dog:{value:eye[5]},aim:{value:person.aim}})
-        f='uniform vec4 info;uniform float side,dog; uniform vec2 aim;\n'+f.replace('#include <color_fragment>',eyeShader)
+        Object.assign(shader.uniforms,{info:{value:new T.Vector4(...eye.slice(0,4))},side:{value:eye[4]},dog:{value:eye[5]},aim:{value:person.aim},pupil:person.pupil})
+        f='uniform vec4 info;uniform float side,dog,pupil; uniform vec2 aim;\n'+f.replace('#include <color_fragment>',eyeShader)
       }else{
         f=f.replace('#include <color_fragment>',`#include <color_fragment>
           vec3 q=floor(vLocal*vec3(179.,${kind==='fur'?'63.':'185.'},159.));
@@ -157,7 +158,8 @@ function makeLid(geo,rim){
     slope[i]=.153*u
     heights[i]=(rest[i*3+1]-.205-.035*u)/.218
   }
-  return (turn,lift,blink,wide=0)=>{
+  return (turn,lift,blink,wide=0,offsetBlink=blink)=>{
+    if(side>0)blink=offsetBlink
     const squint=.432-.068*side*Math.sign(turn)-.12*lift
     const eased=blink*blink*(3-2*blink)
     for(let i=0;i<pos.count;i++){
@@ -199,6 +201,8 @@ function character(data,name,type,bg,light,accent){
     p.tag=group(p.chest);p.tag.position.set(0,-2.116,1.234)
     p.nose=group(head);p.nose.position.set(0,-.71,2.64)
     p.wind=new T.Vector2()
+    p.pupil={value:0}
+    p.whiskers=[]
     p.expression=new T.Vector4()
     p.jaw=group(head);p.jaw.position.set(0,-1.01,1.08)
     p.mouth=group(head);p.mouth.position.set(0,-1.24,2.1)
@@ -222,6 +226,11 @@ function character(data,name,type,bg,light,accent){
       part.position.copy(p.tag.position).negate();p.tag.add(part)
     }else if(['Trufa','Narina','Ala nasal'].includes(label)){
       part.position.copy(p.nose.position).negate();p.nose.add(part)
+    }else if(label==='Vibrisa'){
+      const pivot=group(head)
+      pivot.position.fromBufferAttribute(geo.attributes.position,0)
+      part.position.copy(pivot.position).negate()
+      pivot.add(part);p.whiskers.push(pivot)
     }else if(label==='Lengua'){
       p.tongue=group(head);p.tongue.position.set(0,-1.247,2.136)
       part.position.copy(p.tongue.position).negate();p.tongue.add(part)
@@ -240,7 +249,7 @@ function character(data,name,type,bg,light,accent){
     }else if(['Oreja','Antena','Muelle','Punta'].includes(label)){
       const pivot=group(parent),s=Math.sign(geo.attributes.position.getX(0))
       pivot.position.set(s*1.6,.89,0);part.position.copy(pivot.position).negate()
-      pivot.add(part);p.ears.push(pivot)
+      pivot.add(part);pivot.userData.swing=spring();p.ears.push(pivot)
     }else parent.add(part)
     if(kind==='fur')coat(parent,geo,label,p.wind,p.expression)
   }
@@ -248,12 +257,13 @@ function character(data,name,type,bg,light,accent){
 }
 // Comb each region separately. Fibres widen at the dark root and taper
 // into the backlight. Correlated direction changes create small tufts.
+const coats=[],brush=new T.Vector3()
 function coat(parent,geo,label,wind,expression){
   const ear=label==='Oreja',mask=label.startsWith('Máscara'),face=label==='Belfos'
   const count=ear?33000:mask?85000:face?35000:label==='Pecho'?42000:8000
-  const p=new Float32Array(count*15),n=new Float32Array(p.length),c=new Float32Array(p.length)
-  const flex=new Uint8Array(count*5)
-  const indices=new Uint32Array(count*9)
+  const p=new Float32Array(count*9),n=new Float32Array(p.length),c=new Float32Array(p.length)
+  const flex=new Uint8Array(count*3)
+  
   const {position,normal,color}=geo.attributes,idx=geo.index.array
   let seed=position.getX(0)<0?731:807
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -281,16 +291,16 @@ function coat(parent,geo,label,wind,expression){
     u.crossVectors(flow,d).normalize()
     flow.addScaledVector(u,.46*tuft+.38*jitter)
     const len=size*(.43+.75*rand()+.17*tuft)*(rand()>.976?1.43:1)
-    const lift=len*(.32+.36*rand()),w=.004+.005*rand()
+    const lift=len*(.32+.36*rand()),w=.005+.006*rand()
     hue.fromBufferAttribute(color,k).multiplyScalar(.76+rand()*.31+.144*tuft)
     if(mask){
       const contact=Math.exp(-((ax-1.26)**2/.033+(y-.08)**2/1.26))
-      hue.multiplyScalar(1-.27*contact)
+      hue.multiplyScalar(1-.34*contact)
     }
     if(ear)hue.multiplyScalar(.94+.092*Math.cos(21*x+4*y+tuft))
-    const base=j*5
-    for(let t=0;t<5;t++){
-      const m=t<2?0:t<4?.53:1,offset=(base+t)*3
+    const base=j*3
+    for(let t=0;t<3;t++){
+      const m=t<2?0:1,offset=(base+t)*3
       a.copy(v).addScaledVector(d,-.006+lift*m*(1.68-.68*m))
         .addScaledVector(flow,len*m).addScaledVector(u,(t%2?1:-1)*w*(1-m)+len*m*m*jitter*.32)
       flex[base+t]=Math.min(255,m*m*len*705)
@@ -298,17 +308,22 @@ function coat(parent,geo,label,wind,expression){
       b.copy(d).addScaledVector(u,jitter*.32+.132*tuft).addScaledVector(flow,-.09).normalize().toArray(n,offset)
       b.copy(hue).multiplyScalar(.52+m*.974).toArray(c,offset)
     }
-    indices.set([base,base+1,base+2,base+1,base+3,base+2,base+2,base+3,base+4],j*9)
+
   }
   const strands=new T.BufferGeometry()
   strands.setAttribute("flex",new T.BufferAttribute(flex,1,true))
-  strands.setIndex(new T.BufferAttribute(indices,1))
+  coats.push(strands)
   for(const [key,data] of Object.entries({position:p,normal:n,color:c}))strands.setAttribute(key,new T.BufferAttribute(data,3))
   const mat=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.89,envMapIntensity:.12,vertexColors:true})
   mat.onBeforeCompile=shader=>{
     shader.uniforms.wind={value:wind}
-    shader.vertexShader='uniform vec2 wind; attribute float flex;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-      transformed.xy+=wind*flex*(.79+.21*sin(position.y*9.+position.x*16.));`)
+    shader.uniforms.brush={value:brush}
+    shader.vertexShader='uniform vec2 wind; uniform vec3 brush; attribute float flex;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      transformed.xy+=wind*flex*(.79+.21*sin(position.y*9.+position.x*16.));
+      vec2 delta=position.xy-brush.xy;
+      float pressure=brush.z*flex*max(0.,1.-dot(delta,delta)*2.6)*step(.3,position.z);
+      transformed.xy+=delta*pressure*.84;
+      transformed.z-=.077*pressure;`)
     shader.fragmentShader=shader.fragmentShader
       .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal*=faceDirection;')
       .replace('#include <opaque_fragment>',`
@@ -341,9 +356,27 @@ current.root.visible=true
 let originX,originY,unit,tx=0,ty=0,x=0,y=0,gx=0,gy=0
 const portrait=matchMedia('(max-aspect-ratio:6/5)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+// Reduce fill rate and strand count only when sustained frame times demand it.
+let quality=0,windowStart=0,frames=0,headroom=0,fps=0
+function tune(t){
+  if(!windowStart)windowStart=t
+  frames++
+  if(t-windowStart<1600)return
+  fps=1000*(frames-1)/(t-windowStart)
+  windowStart=frames=0
+  if(document.hidden||fps<2)return
+  headroom=fps>58?headroom+1:0
+  const next=quality+(fps<52&&quality<3?1:headroom>=8&&quality>0?-1:0)
+  if(next!==quality){
+    quality=next;headroom=0;resize()
+  }
+}
 function resize(){
   const w=innerWidth,h=innerHeight
-  renderer.setPixelRatio(Math.min(Math.max(1.45,devicePixelRatio),1.85))
+  const pixels=[2450000,1650000,1050000,640000][quality]
+  const ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(pixels/(w*h)),[1.65,1.25,1,.8][quality])
+  if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
+  for(const geo of coats)geo.setDrawRange(0,3*Math.floor(geo.attributes.position.count/3*[1,.82,.62,.42][quality]))
   renderer.setSize(w,h,false)
   unit=portrait.matches?Math.min(w/5.38,h/10.46):Math.min(w/10.15,h/6.84)
   originX=w*(portrait.matches?.5:.55);originY=h*(portrait.matches?.494:.37)
@@ -351,7 +384,8 @@ function resize(){
 }
   for(const key of ['bg','light','accent'])document.body.style.setProperty('--'+key,current[key])
 function point(e){
-  const dx=(e.clientX-originX)/unit,dy=(originY-e.clientY)/unit
+  if(album.open||!$('#photo').hidden)return
+  const dx=(e.clientX-innerWidth/2)/unit/camera.zoom+camera.position.x,dy=(innerHeight/2-e.clientY)/unit/camera.zoom+camera.position.y
   if(toy<0)trackStroke(e,dx,dy)
   tx=Math.tanh(dx*.54);ty=Math.tanh(dy*.65)
   pointerBehavior(e,dx,dy)
@@ -366,22 +400,6 @@ window.addEventListener('resize',resize)
 if(matchMedia('(pointer:coarse)').matches)$('footer span').textContent='Desliza el dedo'
 if(!document.fullscreenEnabled)$('#full').hidden=true
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-let audio,enabled=false
-function chime(hz){
-  if(!enabled)return
-  const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime
-  osc.frequency.value=hz;osc.frequency.exponentialRampToValueAtTime(hz*1.49,t+.12)
-  gain.gain.value=.08;gain.gain.exponentialRampToValueAtTime(.0001,t+.32)
-  osc.connect(gain).connect(audio.destination);osc.start();osc.stop(t+.34)
-}
-$('#sound').onclick=()=>{
-  audio??=new AudioContext();audio.resume();enabled=!enabled
-  foley??=makeFoley(audio);foley.mute(!enabled)
-  $('#sound').setAttribute('aria-pressed',enabled)
-  $('#sound').setAttribute('aria-label',enabled?'Silenciar':'Activar sonido')
-  $('#waves').setAttribute('d',enabled?'M15 8q4 4 0 8m3-11q7 7 0 14':'m16 10 5 5m0-5-5 5')
-  chime(540)
-}
 // The head follows the pointer. The ears and tag settle independently.
 function spring(){
   let value=0,speed=0
@@ -394,7 +412,7 @@ function spring(){
     return value
   }
 }
-const earSwing=spring(),pendulum=spring(),nuzzle=spring(),tilt=spring()
+const pendulum=spring(),nuzzle=spring(),tilt=spring()
 let lastMove=-Infinity,stroke=0,strokeTime=-Infinity,strokeSide=1
 let strokeStart=0,previousPoint=null,earTime=4600,sniffTime=2600,nextGlance=1250
 const glance=new T.Vector2(),glanceTarget=new T.Vector2()
@@ -420,25 +438,30 @@ function animateTayra(t,dt,breath){
   head.rotation.z+=.099*lean+.111*pet*strokeSide
   head.rotation.x-=.081*pet
   head.position.y+=pet*.064
-  chest.scale.set(1+breath*.227,1-breath*.176,1+breath*.25)
-  const swing=earSwing((gx-x)*.224+.022*lean,dt,14,.56)
+  chest.scale.set(1+breath*.227,1-breath*.29,1+breath*.25)
+  const drag=(gx-x)*.29+.022*lean
   if(t>earTime+460)earTime=t+5400+Math.random()*4900
   const flick=T.MathUtils.clamp((t-earTime)/460,0,1)
   ears.forEach((pivot,i)=>{
     const side=Math.sign(pivot.position.x)
     const twitch=!reduced.matches&&i===Math.floor(earTime)%2?.072*Math.sin(flick*Math.PI*2)*Math.sin(flick*Math.PI):0
-    pivot.rotation.z=swing+side*(breath*.324+twitch+.054*pet)
+    pivot.rotation.z=pivot.userData.swing(drag,dt,11+i*2,.52)+side*(breath*.324+twitch+.054*pet)
     pivot.rotation.x=(gy-y)*.077
   })
-  wind.set((gx-x)*.056-swing*.29,(gy-y)*.035+breath*.13)
+  wind.set((gx-x)*.056-drag*.29,(gy-y)*.035+breath*.13)
   if(reduced.matches)wind.set(0,0)
   tag.rotation.z=pendulum(.34*(gx-x)+.03*x,dt,9,.31)
   tag.rotation.y=-.12*x
   if(t>sniffTime+630)sniffTime=t+4700+Math.random()*3900
   const phase=T.MathUtils.clamp((t-sniffTime)/630,0,1)
-  const sniff=reduced.matches?0:Math.sin(phase*Math.PI*2)**2*Math.sin(phase*Math.PI)
+  const sniff=reduced.matches?0:action==='Olfateando'?Math.sin(t*.017)**2:Math.sin(phase*Math.PI*2)**2*Math.sin(phase*Math.PI)
   nose.scale.set(1+.036*sniff,1-.028*sniff,1+.03*sniff)
-  nose.position.y=-.71+.022*sniff
+  nose.position.y=-.71+.035*sniff
+  current.whiskers.forEach((w,i)=>{
+    w.rotation.z=Math.sign(w.position.x)*(.097*sniff+.33*breath+.075*current.expression.y+.025*(gx-x))*(1+i%3*.15)
+  })
+  brush.z+=(pet-brush.z)*(1-Math.exp(-dt*12))
+  if(previousPoint){brush.x=previousPoint.x-x*.42;brush.y=previousPoint.y-y*.3}
   if(t>nextGlance){
     nextGlance=t+1250+Math.random()*2300
     glanceTarget.set((Math.random()-.5)*.084,(Math.random()-.5)*.059)
@@ -447,36 +470,48 @@ function animateTayra(t,dt,breath){
   return pet
 }
 
-let last=0,blink=2900,lastHuff=-Infinity,judging=false
+let respiration=0,focus=0,blinkLag=14
+let last=0,blink=2900,judging=false
 function animate(t){
-  const dt=Math.min(.09,(t-last)/1000);last=t
+  const elapsed=t-last
+  const dt=Math.min(.09,elapsed/1000);last=t
+  if(t<1700||elapsed>300||album.open){windowStart=frames=0}
+  else tune(t)
+  if(album.open){requestAnimationFrame(animate);return}
   const smooth=1-Math.exp(-dt*7),fast=1-Math.exp(-dt*28)
   const [targetX,targetY]=advance(t,dt)
   x+=(targetX-x)*smooth;y+=(targetY-y)*smooth;gx+=(targetX-gx)*fast;gy+=(targetY-gy)*fast
   if(!reduced.matches){
     moveDust(x,y)
-    document.body.style.backgroundPosition=(50+x*19)+'% '+(50-y*15)+'%'
+    sky.intensity=.726+.046*Math.sin(t*.00065)
   }
-  const {head,ears,eyes}=current
-  const breath=reduced.matches?0:Math.sin(t*.0024+.16*Math.sin(t*.00087))*.033+.004*Math.sin(t*.0048)
+  const {head}=current
+  const attentive=state==='Curiosa'||state==='Olfateando'||toy===1||toy===4
+  focus+=((attentive&&!reduced.matches?.038:0)-focus)*(1-Math.exp(-dt*5))
+  if(Math.abs(camera.zoom-1-focus)>.0001){camera.zoom=1+focus;camera.updateProjectionMatrix()}
+  respiration+=dt*(state==='Dormida'?1.5:state==='Contenta'||toy===2?3.9:2.4)
+  const breath=reduced.matches?0:Math.sin(respiration+.16*Math.sin(t*.00087))*.041+.006*Math.sin(respiration*2)
   head.position.set(x*.103,breath+y*.069,0)
   head.rotation.set(.069-y*.245,x*.455,-x*.091,'YXZ')
-  for(const pivot of ears)pivot.rotation.z=(gx-x)*.16+breath*.48
+
   const pet=animateTayra(t,dt,breath)
   const pose=poseModel(t,dt)
-  if(t>blink+190)blink=t+2400+Math.random()*3400
+  if(t>blink+230){blink=t+2400+Math.random()*3400;blinkLag=Math.random()*36-18}
   const blinkAmount=reduced.matches?0:Math.max(0,1-Math.abs(t-blink-90)/90)
+  const otherBlink=reduced.matches?0:Math.max(0,1-Math.abs(t-blink-90-blinkLag)/90)
+  const dilation=toy===1||pose.wake||attentive?.105:toy===3||state==='Indignada'?-.072:pose.joy*.056
+  current.pupil.value+=(dilation-current.pupil.value)*fast
   // Trigger the expression from head yaw, after the eyes have moved.
   const yaw=head.rotation.y
   const turn=Math.sign(yaw)*T.MathUtils.smoothstep(Math.abs(yaw),.105,.395)
   const sideEye=toy<0&&state==='Atenta'&&Math.abs(turn)>.85
-  if(sideEye&&!judging&&t-lastHuff>5000){playSound('huff');lastHuff=t}
+  if(sideEye&&!judging)think('judge')
   judging=sideEye
-  for(const moveLid of current.lids)moveLid(turn,gy,Math.max(blinkAmount,pet,pose.closed),Math.max(pose.wake,pose.joy*.49,toy===1?.83:0))
+  for(const moveLid of current.lids)moveLid(turn,gy,Math.max(blinkAmount,pet,pose.closed),Math.max(pose.wake,pose.joy*.49,toy===1?.83:0),Math.max(otherBlink,pet,pose.closed))
   if(current.tongue){
     const smile=Math.max(toy<0?T.MathUtils.smoothstep(y,.21,.9):0,pose.smile,pose.lick)*(1-pet)*(1-pose.sleep)
-    current.tongue.position.set(.22*pose.lick,-1.247+pose.lick*.395-pose.yawn*.17,2.136+pose.lick*.744)
-    current.tongue.rotation.x=.27*pose.lick
+    current.tongue.position.set(.36*pose.sweep,-1.247+pose.lick*.58-pose.yawn*.17,2.136+pose.lick*.92)
+    current.tongue.rotation.set(.53*pose.lick,0,-.55*pose.sweep)
     current.tongue.visible=smile>.015
     current.tongue.scale.set(.93+.19*smile,.3+1.24*smile, .47+1.18*smile)
   }
@@ -484,7 +519,7 @@ function animate(t){
     const side=brow.userData.side
     const raised=Math.max(0,-side*turn)
     const lowered=Math.max(0,side*turn)
-    brow.position.y=.637+.126*raised-.082*lowered+.091*pose.wake-.041*pose.sleep
+    brow.position.y=.637+.126*raised-.082*lowered+.091*pose.wake+.067*pose.joy+.082*pose.hide-.041*pose.sleep
     brow.rotation.z=side*(.23*lowered-.086*raised)
   }
   current.aim.set(gx*.33,.04+.219*gy)

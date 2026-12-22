@@ -87,7 +87,7 @@ canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 #sleep{position:absolute;left:68%;top:22%;font:bold 36px Georgia;transform:rotate(12deg);pointer-events:none;animation:float 3s ease-in-out infinite}
 #sleep span{font-size:.77em;vertical-align:super}
 @keyframes float{50%{translate:0 -10px}}
-body.clean :is(main,aside,footer,#play,#sleep,.logo,#full,#sound){display:none}
+body.clean :is(main,aside,footer,#play,#sleep,.logo,#full){display:none}
 body.clean header{justify-content:flex-end;pointer-events:none}
 body.clean #clean{opacity:.23;pointer-events:auto}
 body.clean #clean:hover,body.clean #clean:focus-visible{opacity:1}
@@ -112,3 +112,53 @@ header,footer{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#dust span,#sleep{animation:none}*{transition:none!important}}
 
 body{background-position:center;background-size:108% 108%;background-repeat:no-repeat}
+
+/* Álbum de Tayra */
+#book{width:auto;border-radius:26px;padding:0 15px;gap:8px;font:bold 15px Arial;background:#0b1c31ed;border:1px solid #fff4d974;white-space:nowrap}
+#book:hover{border-color:var(--gold)}
+#book svg,#miniScore{color:var(--gold)}
+#miniScore{font-size:12px}
+#album{padding:0;width:min(670px,94vw);max-height:88dvh;overflow:hidden;border:1px solid #fff4d940;border-radius:26px;color:#fff4d9;background:linear-gradient(135deg,#203f5b,#09162a 80%);box-shadow:0 30px 80px #0008}
+#album[open]{display:flex;flex-direction:column}
+#album::backdrop{background:#010818bf}
+.bookTop{padding:24px 24px 15px;text-align:center;border-bottom:1px solid #ffffff21}
+#closeBook{position:absolute;right:12px;top:10px;font:26px Arial;background:#ffffff10}
+.eyebrow{letter-spacing:.18em;font-size:10px;color:var(--gold);font-weight:bold}
+h2{font:italic bold clamp(27px,5vw,39px) Georgia;letter-spacing:-.05em;margin:9px 0 12px}
+.meter{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:13px;white-space:nowrap}
+progress{flex:1;min-width:0;height:7px;accent-color:var(--gold);background:#ffffff24;border:none;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:var(--gold)}
+#storageNotice{font:14px/1.3 Arial;letter-spacing:normal;text-transform:none;margin-top:12px}
+.pages{overflow:auto;padding:16px 21px 24px;overscroll-behavior:contain}
+.pages ul{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:0}
+.pages li{display:flex;align-items:center;gap:11px;padding:13px 10px;background:#ffffff09;border-radius:13px;line-height:1.35;font-size:14px}
+.pages b{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px dashed #fff4d960;border-radius:50%;font-size:12px}
+.pages strong{display:block;color:#b1c9de;margin-bottom:2px;font-size:13px}
+.earned b{background:var(--gold);color:#142133;font-size:18px}
+.earned strong,h3{color:var(--gold)}
+h3 small{float:right;font-size:13px}
+#found,#thought{pointer-events:none;position:absolute;text-align:center;text-wrap:balance}
+#found{right:0;bottom:calc(100% + 13px);padding:8px 16px;border-radius:24px;background:#ffda76;color:#142133;font-weight:bold;font-size:14px;white-space:nowrap}
+#thought{right:4vw;width:17vw;top:22%;font:italic bold clamp(18px,2.1vw,35px)/1.16 Georgia;color:var(--gold);transform:rotate(5deg)}
+#thought:before{content:'· • ●';display:block;letter-spacing:.13em;font-size:.57em;margin-bottom:.6em}
+body:has(#thought:not([hidden])) aside,body:has(#found:not([hidden])) .games,body.clean #thought,body.tray-open :is(#found,#thought),body:has(#photo:not([hidden])) #thought{visibility:hidden}
+@media(max-aspect-ratio:6/5){
+ #book{position:fixed;bottom:7%;left:50%;translate:-50% 0;height:39px;font-size:14px}
+ #found{position:fixed;top:calc(3% + 49px);left:12px;bottom:auto;right:auto;max-width:65vw;white-space:normal;font-size:12px}
+ .cue,#thought{top:auto;bottom:14%;right:50%;width:max-content;max-width:95vw;transform:translateX(50%);background:#071325ed;border-radius:22px;padding:8px 15px;font:600 14px/1.25 Arial}
+ #thought:before{display:none}
+ body:has(#photo:not([hidden])) #book{visibility:hidden}
+}
+@media(max-width:550px){
+ .pages ul{grid-template-columns:1fr}
+ .pages{padding:12px}
+ .bookTop{padding:23px 15px 12px}
+ #closeBook{top:5px;right:5px}
+}
+@media(max-height:500px){
+ .bookTop{padding:12px 24px}
+ h2{margin:4px 0}
+ .eyebrow{display:none}
+ #book{height:36px;font-size:12px;padding:0 9px}
+}
