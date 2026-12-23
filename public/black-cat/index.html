@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACK CAT — Drop 01 · Streetwear</title>
+<meta name="description" content="Descubre el primer drop de BLACK CAT. Camisetas oversized, hoodies y sudaderas con dos corazones rotos y tinta neón.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="store.js"></script>
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body id="inicio">
+<div class="notice"><button id="theme" aria-label="Modo oscuro">☾</button><span>✦</span> Envío gratis a partir de 80 € <span>✦</span></div>
+<header>
+<button class="mobile" data-action="menu" aria-label="Menú" data-icon="menu"></button>
+<a class="logo" href="#inicio"><img src="assets/icon.svg" alt="">Black Cat</a>
+<nav><button data-action="menu">Tienda <i data-icon="down"></i></button><a href="#drop"><b></b>Drop 01</a><a href="#lookbook">Lookbook</a><a href="#historia">Nosotros</a></nav>
+<div class="tools"><button data-action="search" aria-label="Buscar" data-icon="search"></button><button data-action="saved" aria-label="Favoritos" data-icon="heart"></button><button data-action="cart" aria-label="Carrito"><i data-icon="bag"></i><span id="count">0</span></button></div>
+</header>
+<main>
+<section class="hero">
+<svg class="paint" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="rough" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence baseFrequency=".05 .18" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="11"/></filter></defs>
+<g fill="var(--lime)" filter="url(#rough)">
+<path d="M380 622L1050 50L830 274L1158 64L770 422L1390 350L699 538L924 304L420 605L684 344Z"/>
+<path d="M45 458Q200 410 540 391L480 410L613 404L78 471L220 440Z"/>
+</g><g id="dots"></g></svg>
+<h1 aria-label="Black Cat"><svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><text x="50" y="278" textLength="633" lengthAdjust="spacingAndGlyphs">BLACK</text><text x="944" y="278" textLength="444" lengthAdjust="spacingAndGlyphs">CAT</text></svg></h1>
+<img class="model" src="assets/hero.png" alt="Modelo con la hoodie negra Night Shift y el gato de ojos de corazón roto">
+<svg class="heartArt" viewBox="0 0 150 150" aria-hidden="true">
+<g fill="none" stroke="#080808" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="8" d="M68 43C25 -10 -15 53 73 123L59 86 76 72 57 59 70 42M84 40C118 -19 168 39 85 115L75 91 93 71 74 56 91 34"/><path stroke-width="3" d="M65 36C7 -2 6 69 75 119M92 32Q159 -3 115 83L82 121M43 97L70 128M38 31Q25 37 31 54M105 64L81 94M50 106v20M113 82v29M117 75v20M15 68l-7 -4M128 21l6-12M135 27l11-6"/></g><circle cx="113" cy="114" r="3" fill="black"/></svg>
+<div class="heroCopy"><div class="edition">Drop 01</div><p>Dos corazones rotos. Nueve vidas.</p><a class="cta" href="#drop">Comprar el drop <i data-icon="arrow"></i></a></div>
+<div class="controls"><span id="slide">01</span><em></em>03<button data-action="prev" aria-label="Anterior" data-icon="arrow"></button><button data-action="next" aria-label="Siguiente" data-icon="arrow"></button></div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<section id="pasarela" class="block">
+<div class="row"><div><small>Black Cat / Colección 01</small><h2>Pasarela</h2></div>
+<div class="railBtns"><button data-action="rewind" data-icon="arrow" aria-label="Look anterior"></button><button data-action="advance" data-icon="arrow" aria-label="Siguiente look"></button></div></div>
+<div id="rail" tabindex="0" aria-label="Seis looks de pasarela"></div>
+</section>
+<section id="prendas" aria-label="Pasarela de prendas">
+<div class="hangerStage">
+<div class="ghost" aria-hidden="true">BLACK CAT</div>
+<div class="names" aria-hidden="true"></div>
+<svg class="rope" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q500 200 1000 0" fill="none" stroke="#181818" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<div class="rack"></div>
+</div>
+<div class="rackBar row"><a href="#drop">Ver el drop completo ↗</a>
+<div class="railBtns"><button data-icon="arrow" aria-label="Prenda anterior"></button><button class="toggleRack" aria-label="Pausar pasarela"></button><button data-icon="arrow" aria-label="Prenda siguiente"></button></div></div>
+</section>
+<script defer src="prendas.js"></script>
+<section id="feature"><div class="featuredShot"></div><div class="featureInfo"><small>Prenda destacada / 01</small><h2>Side Quest</h2><p>El cargo de pierna ancha con bolsillos de fuelle y cordones lima.</p><div id="featuredBuy"></div></div></section>
+<section class="block" id="drop">
+<div class="row"><h2>Drop 01</h2><button class="filterBtn" data-action="filters" aria-expanded="false">Filtros <i data-icon="filter"></i></button></div>
+<div id="categories"></div><small class="quickHint">Añade al carrito pulsando tu talla</small><div id="filters" hidden></div><div class="grid" id="products"></div>
+</section>
+<section class="block" id="essentials"><small>BLACK CAT / Básicos</small><h2>Essentials</h2><p>Cortes amplios, colores neutros y dos iniciales bordadas.</p><div id="basicFilters" role="group" aria-label="Filtrar Essentials"></div><div class="grid" id="basics"></div></section>
+<section class="block" id="vinilo"><small>Figuras de vinilo / Serie 01</small><h2>Roto <span>Vinyl</span></h2><p>Cuatro posturas, cuatro sudaderas y dos corazones rotos.</p><div id="figures" class="grid"></div><h3>Serie 02 / Otras vidas</h3><div id="series" class="grid"></div></section>
+<section id="historia"><img loading="lazy" src="assets/cat.png" alt="Roto, nuestro gato de vinilo"><div><small>Sobre nosotros / BLACK CAT</small><h2>Se llama <span>Roto.</span></h2><p>Nació como un garabato en la esquina de un cartel. Alguien dibujó dos corazones donde iban los ojos y una grieta atravesó los dos. Así apareció Roto, el gato que ve la ciudad en neón.</p><p>En BLACK CAT llevamos las figuras de vinilo y los muros pintados a prendas de corte amplio. La colección crece con cada nueva vida de Roto.</p><button class="cta" data-action="details">Ver los detalles <i data-icon="arrow"></i></button></div></section>
+<section class="block" id="lookbook"><h2>Lookbook</h2><div class="looks"></div></section>
+<section class="block" id="fondos"><small>Black Cat / Descargas gratuitas</small><h2>Fondos y alfombrillas</h2><p>Descarga el fondo para tu pantalla o elige entre siete medidas para tu escritorio.</p><div id="walls"></div></section>
+<section class="block help" id="ayuda"><div><h2>¿Dudas?</h2><button class="link" data-action="contact">Contacta con nosotros ↗</button></div><div id="faq"></div></section>
+<section id="club" class="block"><div><h2>Entra en el club</h2><p>Recibe el próximo drop antes de que salga a la calle.</p></div><form id="newsletter"><label>Tu correo electrónico<input type="email" placeholder="tu@email.com" required maxlength="160"></label><button aria-label="Suscribirme" data-icon="arrow"></button><small>Modo demo · Suscripción solo en este dispositivo.</small></form></section>
+</main>
+<footer><a href="#inicio" class="logo"><img src="assets/icon.svg" alt="">Black Cat</a><a href="#drop">Tienda</a><a href="#ayuda">Preguntas frecuentes</a><button data-action="contact">Contacto</button><button data-action="privacy">Privacidad y condiciones</button><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-label="Tienda"><button data-action="close" class="close" aria-label="Cerrar" data-icon="close"></button><div id="content"></div></dialog>
+</body></html>
