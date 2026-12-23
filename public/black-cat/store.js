@@ -182,9 +182,28 @@ function mat(p){
  };
  format.onchange();refresh();
 }
-const outfits=[[1,6,11],[0,4],[7,5],[3,5,8],[2,4,9],[1,5,10]];
-const shot=i=>'<span class="walk" style="background-image:url(assets/walk'+(i<3?'A':'B')+'.png);background-position:'+i%3*50+'% center"></span>';
-$('#rail').innerHTML=outfits.map((ids,i)=>button('outfit',shot(i)+'<span class="row">Look 0'+(i+1)+'<span>Ver prendas ↗</span></span>','outfit',i)).join('');
+const streetOutfits=[[1,6,11],[0,4],[7,5],[3,5,8],[2,4,9],[1,5,10]];
+const essentialsOutfits=[[22,25],[23],[24,25],[28,31],[29],[30],[32],[33,34],[35]];
+const outfits=streetOutfits.concat(essentialsOutfits);
+let runway=false;
+function shot(i,onStage=runway){
+ const basic=i>=streetOutfits.length;
+ const index=basic?i-streetOutfits.length:i;
+ const sheet=(basic?'simple':onStage?'walk':'city')+'ABC'[Math.floor(index/3)]+(!basic&&onStage?'.png':'.jpg');
+ const alt=outfits[i].map(n=>items[n].name).join(', ');
+ return '<span class="walk" role="img" aria-label="Modelo con '+alt+'" style="background-image:url(assets/'+sheet+');background-position:'+index%3*50+'% center"></span>';
+}
+function gallery(basic){
+ const group=basic?essentialsOutfits:streetOutfits;
+ const host=basic?$('#basicRail'):$('#rail');
+ const position=host.scrollLeft;
+ host.innerHTML=group.map((ids,i)=>{
+  const key=basic?streetOutfits.length+i:i;
+  return button('outfit',shot(key)+'<span class="row">Look 0'+(i+1)+'<span>Ver prendas ↗</span></span>','outfit',key)
+ }).join('');
+ host.scrollLeft=position;
+}
+gallery(false);gallery(true);
 $('.featuredShot').innerHTML=shot(1);
 $('#featuredBuy').innerHTML=button('product',photo(4)+'<strong>Side Quest · 75 € ↗</strong>','featureProduct',4)+'<small>Añadir por talla</small>'+quick(items[4]);
 drawFilters();catalog();
@@ -193,8 +212,8 @@ function addProduct(id,size){
  if(found)found.qty++;else cart.push({id,size,qty:1});
  commit();
 }
-function moveRail(dir){
- const rail=$('#rail'),step=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
+function moveRail(dir,rail){
+ const step=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
  const end=rail.scrollWidth-rail.clientWidth;
  rail.scrollTo({left:dir>0&&rail.scrollLeft>=end-2?0:dir<0&&rail.scrollLeft<2?end:rail.scrollLeft+step*dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
@@ -218,14 +237,15 @@ function product(id){
  if(p.art)return mat(p);
  chosen=single?p.sizes[0]:$('[aria-label="Talla"]').value;
  if(!p.sizes.includes(chosen))chosen='';
- const tabs=id<4?'<div class="tabs">'+['Frente','Espalda','Look'].slice(0,id?3:2).map((v,i)=>button('side',v,i?'':'selected',i)).join('')+'</div>':'';
- const choose=single?'':'<b>Elige tu talla</b><div class="sizes">'+p.sizes.map(s=>button('size',s,chosen===s?'selected':'',s)).join('')+'</div>';
  const look=outfits.findIndex(ids=>ids.includes(id));
+ const views=id<4?['Frente','Espalda','Modelo']:['Prenda','Modelo'];
+ const tabs=look<0?'':'<div class="tabs">'+views.map((v,i)=>button('side',v,i?'':'selected',v==='Modelo'?3:i)).join('')+'</div>';
+ const choose=single?'':'<b>Elige tu talla</b><div class="sizes">'+p.sizes.map(s=>button('size',s,chosen===s?'selected':'',s)).join('')+'</div>';
  show(`<div class="detail"><article><div id="preview">${photo(id)}</div>${fav(id)}${tabs}</article>
  <div><small>${p.figure?'Roto Vinyl':p.basic?'Essentials':'Drop 01'} · ${id===3?'Edición limitada':p.fit}</small><h2>${p.name}</h2><strong>${p.type} · ${money(p.price)}</strong><p>${p.copy}</p>
  <p>${p.color} · ${p.material}${p.g?' · '+p.g+' g/m²':''}</p>${choose}
  ${button('add','Añadir al carrito '+icon('bag'))}${guide(p)}${fold(faq[0])}${fold(p.care?['Cuidados',p.care]:faq[3])}
- ${look>=0?button('outfit','Ver look de pasarela ↗','link',look):''}</div></div>`,'product',true);
+ ${look>=0?button('outfit','Ver el conjunto ↗','link',look):''}</div></div>`,'product',true);
  refresh();
 }
 const line=(p,extra='',size)=>`<div class="line">${button('product',photo(p.id),'',p.id)}<div>${button('product','<strong>'+p.name+'</strong>','',p.id)}<small>${p.color} · ${(p.art&&!size?'Desde ':'')+money(priceFor(p,size))}</small>${extra}</div></div>`;
@@ -269,12 +289,17 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
  const action=b.dataset.action,id=+b.dataset.id;
  switch(action){
- case 'menu':show('<h2>Tienda</h2><a class="listLink" href="#essentials">Essentials</a><a class="listLink" href="#fondos">Fondos y alfombrillas</a><a class="listLink" href="#pasarela">Pasarela</a><a class="listLink" href="#prendas">Prendas en movimiento</a><a class="listLink" href="#drop">Todo el drop</a>'+Object.keys(groups).slice(1).map(t=>button('category',t,'listLink')).join('')+'<a class="listLink" href="#vinilo">Figuras de vinilo</a><a class="listLink" href="#lookbook">Lookbook</a><a class="listLink" href="#historia">Nosotros</a><a class="listLink" href="#ayuda">Preguntas frecuentes</a>'+button('contact','Contacto','listLink'),'menu');break;
+ case 'menu':show('<h2>Tienda</h2><a class="listLink" href="#essentials">Essentials</a><a class="listLink" href="#fondos">Fondos y alfombrillas</a><a class="listLink" href="#pasarela">Calle y pasarela</a><a class="listLink" href="#prendas">Prendas en movimiento</a><a class="listLink" href="#drop">Todo el drop</a>'+Object.keys(groups).slice(1).map(t=>button('category',t,'listLink')).join('')+'<a class="listLink" href="#vinilo">Figuras de vinilo</a><a class="listLink" href="#lookbook">Lookbook</a><a class="listLink" href="#historia">Nosotros</a><a class="listLink" href="#ayuda">Preguntas frecuentes</a>'+button('contact','Contacto','listLink'),'menu');break;
  case 'category':reset(b.textContent);filters(false);modal.close();$('#drop').scrollIntoView();break;
  case 'group':reset(b.textContent);break;
  case 'quick':addProduct(id,b.dataset.size);break;
- case 'rewind':case 'advance':moveRail(action==='advance'?1:-1);break;
- case 'outfit':show('<div class="detail outfitDetail">'+shot(id)+'<div><h2>Look 0'+(id+1)+'</h2>'+outfits[id].map(n=>line(items[n],quick(items[n]))).join('')+'</div></div>','outfit',true);break;
+ case 'street':case 'runway':
+ runway=action==='runway';
+ $('#pasarela h2').textContent=runway?'Pasarela':'En la calle';
+ for(const mode of document.querySelectorAll('.cityModes button'))mode.setAttribute('aria-pressed',mode===b);
+ gallery(false);break;
+ case 'rewind':case 'advance':moveRail(action==='advance'?1:-1,b.closest('section').querySelector('.campaign'));break;
+ case 'outfit':show('<div class="detail outfitDetail">'+shot(id)+'<div><small>'+(id<6?'Drop 01':'Essentials')+'</small><h2>Look 0'+(id<6?id+1:id-5)+'</h2>'+outfits[id].map(n=>line(items[n],quick(items[n]))).join('')+'</div></div>','outfit',true);break;
  case 'filters':filters($('#filters').hidden);break;
  case 'reset':reset(group);break;
  case 'next':case 'prev':changeSlide(action==='next'?1:-1);break;
@@ -284,7 +309,7 @@ document.addEventListener('click',e=>{
  case 'saved':wishlist();break;
  case 'fav':
  saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];save('saved',saved);refresh();if(view==='saved'&&modal.open)wishlist();break;
- case 'side':$('#preview').innerHTML=photo(current,id);$('.tabs .selected').classList.remove('selected');b.classList.add('selected');break;
+ case 'side':$('#preview').innerHTML=id===3?shot(outfits.findIndex(ids=>ids.includes(current)),false):photo(current,id);$('.tabs .selected').classList.remove('selected');b.classList.add('selected');break;
  case 'size':chosen=b.dataset.id;$('.sizes .selected')?.classList.remove('selected');b.classList.add('selected');$('[data-action="add"]').innerHTML='Añadir al carrito '+icon('bag');break;
  case 'cart':bag();break;
  case 'add':{

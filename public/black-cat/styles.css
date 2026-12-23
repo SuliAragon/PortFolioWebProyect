@@ -160,11 +160,11 @@ footer{flex-direction:column;align-items:start;padding-block:40px}
 #pasarela{padding-inline:0;overflow:hidden}
 #pasarela>.row{padding-inline:var(--pad);align-items:end}
 #pasarela h2,#vinilo h2{margin-top:12px}
-.railBtns,#rail,#categories,.quick{display:flex;gap:12px}
+.railBtns,.campaign,#categories,.quick{display:flex;gap:12px}
 .railBtns button{border:1px solid;border-radius:50%;width:46px;height:46px}
 .railBtns button:first-child{transform:rotate(180deg)}
 .railBtns button:hover,.quick button:hover{background:var(--lime);color:black;opacity:1}
-#rail{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);margin-top:32px;padding:0 var(--pad) 14px;scrollbar-width:thin;scrollbar-color:#111 #eee}
+.campaign{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);margin-top:32px;padding:0 var(--pad) 14px;scrollbar-width:thin;scrollbar-color:#111 #eee}
 .outfit{display:block;flex:0 0 26vw;scroll-snap-align:start}
 .walk{display:block;width:100%;aspect-ratio:1/2;background-size:305% 100%}
 .outfit .row{padding:14px 0;font:24px Anton;text-transform:uppercase}
@@ -215,7 +215,7 @@ footer{flex-direction:column;align-items:start;padding-block:40px}
 .outfit{flex-basis:69vw}
 .railBtns{gap:6px}.railBtns button{width:37px;height:37px}
 .outfit .row{font-size:20px}
-#rail{margin-top:22px}
+.campaign{margin-top:22px}
 #feature,.outfitDetail{grid-template-columns:1fr}
 .featuredShot{height:92vw}
 .featureInfo{padding:36px var(--pad)}
@@ -252,4 +252,21 @@ footer{flex-direction:column;align-items:start;padding-block:40px}
  .ghost{font-size:73vw}
  .names{font-size:13vw}
  .rackBar a{font-size:11px}
+}
+
+.cityModes{display:flex;gap:24px;padding:24px var(--pad) 0}
+.cityModes button{font-weight:bold;font-size:15px;padding:0 0 7px;border-bottom:3px solid transparent;opacity:.6}
+.cityModes button[aria-pressed=true]{border-color:#99d200;opacity:1}
+.basicTitle{margin-top:30px}
+#basicRail{margin-top:16px;padding-inline:0;scroll-padding:0}
+#basicRail .outfit{flex-basis:calc((100% - 36px)/4)}
+#preview .walk{height:min(57vh,510px);width:auto;margin:auto}
+#preview:has(.walk){background:#ececea}
+.dark #preview:has(.walk){background:#222}
+.dark .outfit:hover .row{color:black}
+@media(max-width:950px){#basicRail .outfit{flex-basis:39vw}}
+@media(max-width:700px){
+ #basicRail .outfit{flex-basis:68vw}
+ #preview .walk{height:min(48vh,400px)}
+ .cityModes{padding-top:18px}
 }

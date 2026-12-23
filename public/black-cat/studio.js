@@ -13,7 +13,7 @@
      entry.target.classList.add('arrive');observer.unobserve(entry.target);
    }
  },{rootMargin:'0px 0px -3% 0px'});
- document.querySelectorAll('.block h2,.block .grid article,#feature .featureInfo,#historia>*,.looks button,#walls article,#rail,.hangerStage').forEach(el=>observer.observe(el));
+ document.querySelectorAll('.block h2,.block .grid article,#feature .featureInfo,#historia>*,.looks button,#walls article,.campaign,.hangerStage').forEach(el=>observer.observe(el));
 })();
 
 // En file:// los enlaces a PNG pueden abrir una pestaña en vez de descargarse.
