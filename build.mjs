@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs'
 import {sites} from './catalog.mjs'
 cpSync('public','dist',{recursive:true})
+cpSync('public/particulas/vendor/three.min.js','dist/relojes/three.min.js')
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 const email='mailto:j.aragonmonzon@gmail.com'
 const head=(title,base='')=>`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="icon" href="${base}favicon.svg"><link rel="stylesheet" href="${base}fonts.css"><link rel="stylesheet" href="${base}style.css">`

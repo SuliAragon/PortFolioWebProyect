@@ -85,3 +85,33 @@ test('Los cierres y los títulos de sección distinguen a cada negocio',async()=
  }
  assert.equal(endings.size,generated.length)
 })
+
+test('Minuto incluye las tres coronas y las 36 combinaciones de caja, material y color',()=>{
+  for(let shape=0;shape<3;shape++){
+    const bands=['','1-','2-'].flatMap(prefix=>[0,1,2,3].map(color=>prefix+shape+color))
+    const finishes=[1,2,3].flatMap(color=>['metal'+shape+color,'detalle'+shape+color])
+    for(const name of ['corona'+shape,'cap'+shape,...bands,...finishes]){
+      const file=readFileSync('dist/relojes/'+name+'.webp')
+      assert.equal(file.toString('ascii',8,12),'WEBP',name)
+      assert.equal(file.toString('ascii',12,16),'VP8X',name)
+      assert.equal(file.readUIntLE(24,3)+1,1200,name)
+      assert.equal(file.readUIntLE(27,3)+1,/^(corona|cap|detalle)/.test(name)?1200:2400,name)
+    }
+  }
+})
+
+test('Minuto exporta cinco mallas por caja y dos por correa adicional',()=>{
+  new Script(readFileSync('dist/relojes/visor.js','utf8'))
+  for(const name of ['caja0','caja1','caja2','correa1','correa2']){
+    const buffer=readFileSync('dist/relojes/'+name+'.bin')
+    const batches=name.startsWith('caja')?5:2
+    let offset=0
+    for(let i=0;i<batches;i++){
+      const count=buffer.readUInt32LE(offset),size=buffer.readUInt32LE(offset+4)
+      assert(count>0 && size>0 && size%3===0)
+      offset+=8+count*12
+      for(let j=0;j<size;j++,offset+=2)assert(buffer.readUInt16LE(offset)<count)
+    }
+    assert.equal(offset,buffer.length)
+  }
+})

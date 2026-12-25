@@ -1,0 +1,131 @@
+.minuto{--paper:#f8f6f1;--ink:#221e1a;--button:var(--ink);--gutter:6vw}
+.minuto .chapter{font-weight:400}
+.minuto .chapter :is(h1,h2,h3){font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.055em;line-height:1.04}
+.minuto .chapter h2{font-size:clamp(42px,5.2vw,100px);margin:22px 0}
+.minuto .chapter h3{font-size:clamp(30px,2.4vw,48px)}
+.minuto .chapter small{font:500 11px/1.5 'DM Sans';letter-spacing:.18em}
+.minuto .chapter p{font-size:clamp(16px,1.15vw,21px);line-height:1.72}
+#portada{position:relative;isolation:isolate;color:#fffaf0;min-height:clamp(610px,94svh,1120px);display:flex;flex-direction:column;background:#2c160c}
+#portada .campaign,#portada:before{position:absolute;inset:0;height:100%;width:100%;object-position:67% 50%;z-index:-2}
+#portada:before{content:'';background:linear-gradient(180deg,#10070070,transparent 23%,transparent 74%,#0d060467),linear-gradient(90deg,#180b0470,transparent 63%);z-index:-1}
+#portada nav{padding:22px 4.5vw;gap:3vw;border-color:#fff4;flex-wrap:nowrap;font-size:14px}
+.minuto .logo{font-weight:700;text-decoration:none;line-height:.95;font-size:39px}
+#portada .logo{margin-right:0}
+#links{display:flex;gap:2.5vw;margin-right:auto;margin-left:2vw}
+#portada #time{letter-spacing:.07em}
+.navBuild{border:1px solid #fff9;padding:12px 21px}
+#menuToggle{display:none}
+.lead{padding:8vh var(--gutter);margin-block:auto}
+.lead small:before{content:'';width:35px;height:1px;background:currentColor;display:inline-block;vertical-align:middle;margin-right:18px}
+.minuto .lead h1{font-size:clamp(74px,7.65vw,155px);line-height:.97;margin:26px 0 42px;letter-spacing:-.065em}
+.lead em{font-weight:500}
+.paperLink{display:inline-flex;align-items:center;gap:38px;background:#faf7ee;color:#241e19;padding:15px 23px;text-decoration:none;font-size:14px;font-weight:600;transition:background .3s}
+.paperLink span,.featured span,.lineLink span{font-size:20px;line-height:1}
+.paperLink:hover{opacity:1;background:#e8cdb7}
+.heroFoot{display:flex;align-items:center;justify-content:space-between;margin:0 var(--gutter);padding:26px 0 32px;border-top:1px solid #fff5}
+.heroFoot a,.minuto .heroFoot button{margin:0;text-decoration:none;letter-spacing:.11em;font:500 12px 'DM Sans';text-transform:uppercase;display:flex;align-items:center;gap:22px}
+.editorial{padding:clamp(70px,8vw,156px) var(--gutter)}
+.spread{display:grid;grid-template-columns:1.55fr 1fr;gap:8vw;align-items:end;margin-bottom:4vw}
+.spread p{padding-bottom:22px}
+.showcase,.methods,.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+.product{width:100%;display:block;position:relative;overflow:hidden;background:#ece9e3;aspect-ratio:700/870}
+.product:hover{opacity:1}
+.product img{height:100%;position:absolute;inset:0;transition:opacity .55s,transform .85s}
+.product img+img{opacity:0}
+.product small,.product span{position:absolute;left:6%;top:5%}
+.product span{font-size:13px;top:auto;bottom:5%;padding:10px 15px;background:#f8f6f1}
+@media(hover:hover){.product:hover img+img,.product:focus-visible img+img{opacity:1;transform:scale(1.035)}.product:hover small{opacity:0}}
+.minuto .chapter .lineLink{font-size:14px;font-weight:600;display:inline-flex;gap:24px;align-items:center;border-bottom:1px solid;padding-block:6px;margin-top:20px;text-decoration:none}
+#serie .between{margin-top:7px}
+#serie .between span{font-size:17px}
+#serie p{font-size:14px;color:#62584f}
+#diario{position:relative;background:#32291f;color:#faf7ee}
+#diario:has(.look:nth-child(2):not([hidden])){background:#242423}
+#diario:has(.look:nth-child(3):not([hidden])){background:#203832}
+.look{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.look figure{position:relative}
+.look figure img{height:clamp(590px,58vw,950px);object-position:50% 58%}
+.look figcaption{position:absolute;bottom:4%;left:5%;color:white;text-shadow:0 1px 5px #000;font-size:13px;letter-spacing:.1em}
+.look>div{padding:60px 7vw 130px}
+.look em{color:#e36c3d}
+.look:not([hidden]){animation:appear .5s ease}
+@keyframes appear{from{opacity:.25}to{opacity:1}}
+.turn{position:absolute;bottom:8%;left:57%;display:flex;align-items:center;gap:24px;font:12px monospace}
+.turn button{border:1px solid #fff7;border-radius:50%;width:48px;height:48px;font:24px/1 'DM Sans'}
+.turn button:hover{background:#fff2}
+#taller figure img{aspect-ratio:2.24;object-position:center}
+.methods,.sizes{gap:4vw;margin-top:4vw}
+.methods h3,.sizes h3{margin:16px 0}
+.methods p,.sizes p{color:#544e48}
+.studioIntro{text-align:center;background:#ebe6de;padding:66px 6%}
+.studioIntro p{margin:0 auto 18px}
+.studioIntro a{font-size:14px}
+#detail{background:#e8e4de}
+#detail h2{font:500 clamp(40px,4vw,80px)/1.1 Fraunces;letter-spacing:-.05em}
+#guia{background:#f1eee8}
+.sizes article>div{height:160px;display:grid;place-items:center;border-block:1px solid #221e1a2e}
+.sizes i{border:3px double;position:relative}
+.sizes i:before,.sizes i:after{content:'';position:absolute;left:50%;bottom:50%;height:34%;border-left:2px solid;transform-origin:bottom;transform:rotate(57deg)}
+.sizes i:after{height:25%;transform:rotate(-60deg)}
+.sizes strong{font:14px monospace}
+.sizes p{margin-top:15px}
+#world,#preguntas{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+#world{background:#211e1a;color:#fff9ee}
+#world button{display:flex;justify-content:space-between;align-items:center;font:500 clamp(21px,2.35vw,48px) Fraunces;width:100%;padding-block:20px;border-bottom:1px solid #fff4}
+#world time{font:clamp(15px,1.45vw,28px) monospace}
+#world button[aria-pressed=true]{color:#ffaf7b}
+#cuidados figure{aspect-ratio:1.5;overflow:hidden}
+#cuidados img{height:100%;transform:scale(2.85);transform-origin:50% 0;object-position:center top}
+#cuidados h3{margin-top:26px}
+#preguntas{border-top:1px solid #0002;align-items:start}
+#watchmaker{background:#191715;color:#faf6ee;padding:6vw var(--gutter) 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:4vw;font-size:14px;align-items:start}
+#watchmaker .logo{font-size:clamp(48px,6vw,120px)}
+#watchmaker small{color:#bdafa4;margin-bottom:12px}
+#watchmaker>div{display:grid;gap:10px}
+#watchmaker a{text-decoration:none}
+#watchmaker .credits{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #fff3;padding-top:25px;font-size:12px;color:#c0b9b1}
+@media(max-width:980px){
+ #links{display:none}
+ #links.open{display:grid;position:absolute;top:100%;left:0;right:0;background:#211e1a;padding:25px 6vw;margin:0;gap:0}
+ #links.open a{padding:14px 0;border-bottom:1px solid #fff4}
+ #portada nav{position:relative;z-index:4}
+ #portada nav:has(.open){background:#211e1a}
+ #menuToggle{display:block}
+ #portada .logo{margin-right:auto}
+ #watchmaker{grid-template-columns:repeat(2,1fr)}
+ .minuto .lead h1{font-size:8.6vw}
+}
+@media(max-width:760px){
+ #portada{min-height:max(660px,94svh)}
+ #portada{background:#1b0e08}
+ #portada .campaign{height:calc(100% - 245px);object-position:77% center;mask-image:linear-gradient(black 74%,transparent)}
+ #portada:before{background:linear-gradient(#180c0480,transparent 28%)}
+ #portada #time{display:none}
+ #portada nav{padding:18px 5%;font-size:13px;gap:16px}
+ #portada .logo{font-size:31px}
+ .navBuild{padding:9px 10px}
+ .lead{margin:auto 0 0;padding:72px 6% 36px}
+ .minuto .lead h1{font-size:clamp(49px,12vw,68px);margin:15px 0 24px}
+ .paperLink{padding:13px 15px;gap:22px;font-size:13px}
+ .heroFoot{padding:18px 0}
+ .heroFoot a,.minuto .heroFoot button{font-size:10px;gap:9px}
+ .spread,.look,#world,#preguntas{grid-template-columns:1fr;gap:12px}
+ .showcase,.methods,.sizes{grid-template-columns:1fr;gap:44px;margin-top:28px}
+ .look figure img{height:auto;aspect-ratio:4/4.5}
+ .look>div{padding:28px 6% 108px}
+ .turn{bottom:32px;left:6%}
+ .minuto .chapter h2{font-size:clamp(38px,10vw,62px)}
+ #taller figure img{aspect-ratio:1.18}
+ #world>div+div,#preguntas>div+div{margin-top:27px}
+ #watchmaker{gap:35px 20px;padding:55px 6% 25px}
+ #watchmaker .logo,#watchmaker div:nth-child(4){grid-column:1/-1}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .lead{animation:issueIn .95s ease-out both}
+ @keyframes issueIn{from{transform:translateY(17px);opacity:0}}
+ .editorial article{transition:opacity .6s ease,transform .7s ease}
+ .editorial article.arriving{opacity:0;transform:translateY(24px)}
+ .editorial article:nth-child(2){transition-delay:.08s}
+ .editorial article:nth-child(3){transition-delay:.16s}
+}
